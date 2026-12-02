@@ -1,0 +1,16 @@
+---
+import { site } from '../lib/site';
+interface Props {
+  links: { label: string; href: string }[];
+}
+const { links } = Astro.props;
+---
+
+<header class="nav" data-nav data-theme="light">
+  <nav class="wrap nav__inner" aria-label="Main">
+    <a class="nav__mark" href="/">{site.name}</a>
+    <div class="nav__links">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
+  </nav>
+</header>

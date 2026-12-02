@@ -1,0 +1,22 @@
+---
+interface Props {
+  lines: { headline: string; detail: string }[];
+}
+const { lines } = Astro.props;
+---
+
+<section class="proof">
+  <div class="wrap">
+    <h2 class="proof__title" data-reveal="48">Not demos. Things I use.</h2>
+    <ul class="proof__list">
+      {
+        lines.map((l) => (
+          <li class="proof__row" data-reveal="48">
+            <p class="proof__head">{l.headline}</p>
+            <p class="proof__detail">{l.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,342 @@
+---
+/**
+ * Chapter 1 — Claude Buddy, the flagship.
+ *
+ * Act 1 (0–100, prompt §5.4): a light on a keyboard → dive into the light → the
+ *   Dial is born → exploded view → dive into its screen → status states.
+ * Act 2 (100–262): pull back out of the Dial's screen to the whole desk hub
+ *   (a real-time 3D render of the printed dock, from its CAD) → turntable →
+ *   exploded hub with labelled parts → dive into the big screen → app tour →
+ *   pull back → how it all fits together.
+ *
+ * Two renderings: .stage (pinned + scrubbed, motion on) and .storyboard (static).
+ */
+import KeyboardCluster from '../devices/KeyboardCluster.astro';
+import DeskDeviceRig from '../devices/DeskDeviceRig.astro';
+import { hubApps } from '../../scripts/hub/screens';
+
+interface Props {
+  id?: string;
+  caseStudyHref?: string;
+}
+const { id = 'claude-buddy', caseStudyHref = '/projects/claude-buddy/' } = Astro.props;
+
+const caps = {
+  c1: {
+    eyebrow: 'Claude Buddy',
+    title: 'It started as a light on my keyboard.',
+    sub: 'Caps Lock breathes while Claude Code works, so I can tell what the agent is doing without looking.',
+  },
+  c2: {
+    title: 'Then it moved onto the desk.',
+    sub: 'Claude Buddy: a round screen, a knob and status lights, running my own firmware on an M5Stack Dial.',
+  },
+  c3: {
+    title: 'Small outside. Busy inside.',
+    sub: 'ESP32-S3 · 1.28-inch round touch display · rotary encoder · RGB status lights',
+  },
+  c4: { title: 'And the screen is software I wrote.' },
+  c5: {
+    title: 'One glance. No context switch.',
+    sub: 'In daily use since September, on firmware build 32.',
+  },
+  c6: {
+    title: 'Then it grew into a desk hub.',
+    sub: 'A Raspberry Pi 5 with a 5-inch touch screen, the Dial and three status lights, in a dock I designed and 3D-printed.',
+  },
+  c7: {
+    title: 'Nine printed parts. No screws.',
+    sub: 'Snap-fit, glue-free and printed without supports. The dock is parametric CAD, so one changed measurement rebuilds every part.',
+  },
+  c9: {
+    title: 'One hub. Everything at a glance.',
+    sub: 'The Pi gathers the data and does the thinking; the screen, the Dial and the lights just show it. Whatever a device can do on its own, it does without the network.',
+  },
+};
+
+// Act 1 Dial labels: tops (px from the anchor) match the exploded geometry incl. the 110 px drop.
+const labels = [
+  { name: 'Cover glass', sub: '', y: -166 },
+  { name: 'Round touch display', sub: '1.28 in · 240 × 240', y: -94 },
+  { name: 'Rotary encoder ring', sub: 'lights · volume · menus', y: -27 },
+  { name: 'ESP32-S3 board', sub: 'Wi-Fi · BLE', y: 38 },
+  { name: 'Housing', sub: 'off-the-shelf · no soldering', y: 99 },
+];
+// Act 2 hub labels: positioned every frame from the 3D model (see chapters.ts)
+const hubLabels = [
+  { key: 'display', name: 'Touch Display 2', sub: '5 in · 1280 × 720' },
+  { key: 'pi', name: 'Raspberry Pi 5 + Active Cooler', sub: 'runs buddy-hub' },
+  { key: 'dial', name: 'M5Stack Dial', sub: 'ESP32-S3 · my firmware' },
+  { key: 'lights', name: 'Status lights', sub: '3 × SK6812 behind diffusers' },
+  { key: 'ssd', name: 'USB SSD', sub: 'boot drive' },
+  { key: 'dock', name: '3D-printed dock', sub: '9 parts · snap-fit' },
+];
+const nodes = [
+  { key: 'mac', name: 'MacBook', sub: 'CapsLED sends Claude and Codex status' },
+  { key: 'home', name: 'Lamps & purifier', sub: 'Home Assistant · Matter' },
+  { key: 'sky', name: 'Antenna', sub: 'ADS-B flights overhead' },
+  { key: 'rail', name: 'Transit feed', sub: 'Live train positions' },
+  { key: 'phone', name: 'iPhone', sub: 'Dashboard over Tailscale' },
+  { key: 'dialn', name: 'Dial + lights', sub: 'Show state, take input' },
+];
+
+const states = [
+  { key: 'writing', title: 'Writing', sub: 'Caps Lock breathes fast' },
+  { key: 'needs', title: 'Needs you', sub: 'MagSafe light turns amber' },
+  { key: 'done', title: 'Done', sub: 'MagSafe light turns green' },
+];
+const log = [
+  { key: 'thinking', text: 'UserPromptSubmit → thinking' },
+  { key: 'writing', text: 'PreToolUse · Edit → writing' },
+  { key: 'needs', text: 'Notification → needs you' },
+  { key: 'done', text: 'Stop → done' },
+];
+const renders = {
+  hero: '/images/hub/hub-hero.webp',
+  exploded: '/images/hub/hub-exploded.webp',
+};
+---
+
+<section
+  class="chapter chapter--dark cb"
+  id={id}
+  data-chapter="claude-buddy"
+  data-nav-theme="dark"
+  style="--chapter-h: 8000px"
+  aria-label="Claude Buddy"
+>
+  <div class="stage cb-stage" data-stage>
+    <div class="anchor cb-anchor">
+      <div class="scale-wrap cb-kb-scale">
+        <div class="cb-kb" data-kb><KeyboardCluster /></div>
+      </div>
+      <div class="scale-wrap cb-dev-scale">
+        <div class="cb-device" data-device aria-hidden="true">
+          <DeskDeviceRig />
+        </div>
+      </div>
+      <!-- the glow sits above both objects so it hides the swap -->
+      <div class="cb-bloom" data-bloom aria-hidden="true"></div>
+      <ul class="cb-labels" data-labels aria-hidden="true">
+        {
+          labels.map((l) => (
+            <li class="cb-label" style={`top:${l.y}px`}>
+              <span class="cb-label__line" />
+              <span class="cb-label__text">
+                <span class="cb-label__name">{l.name}</span>
+                {l.sub && <span class="cb-label__sub">{l.sub}</span>}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Act 2: the desk hub, rendered in 3D from the dock's CAD -->
+    <canvas class="hub-canvas" data-hub-canvas aria-hidden="true"></canvas>
+
+    <div class="anchor cb-anchor cb-anchor--ui">
+      <div class="cb-ui" data-ui aria-hidden="true">
+        <div class="scale-wrap cb-ui-scale">
+          <div class="cb-core" data-core>
+            <span class="cb-ring" data-ring></span>
+            {
+              states.map((s) => (
+                <span class="cb-state" data-state={s.key}>
+                  <span class="cb-state__title">{s.title}</span>
+                  <span class="cb-state__sub">{s.sub}</span>
+                </span>
+              ))
+            }
+          </div>
+        </div>
+        <div class="cb-cols">
+          <div class="cb-col cb-col--left" data-col>
+            <p class="t-micro cb-col__label">Pipeline</p>
+            <p class="cb-pipe">Claude Code hooks</p>
+            <p class="cb-arrow">↓</p>
+            <p class="cb-pipe">CapsLED state machine</p>
+            <p class="cb-arrow">↓</p>
+            <p class="cb-pipe">Caps Lock · MagSafe · desk display</p>
+          </div>
+          <div class="cb-col cb-col--right" data-col>
+            <p class="t-micro cb-col__label">Event → State</p>
+            {log.map((l) => <p class="cb-log" data-log={l.key}>{l.text}</p>)}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="hub-labels" data-hub-labels aria-hidden="true">
+      <svg class="hub-label-lines" data-hub-label-lines>
+        {hubLabels.map((l) => <line data-line={l.key} />)}
+      </svg>
+      {
+        hubLabels.map((l) => (
+          <li class="hub-label" data-hub-label={l.key}>
+            <span class="hub-label__dot" />
+            <span class="hub-label__text">
+              <span class="hub-label__name">{l.name}</span>
+              <span class="hub-label__sub">{l.sub}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hub-apps" data-hub-apps aria-hidden="true">
+      {hubApps.map((a, i) => (
+        <div class="hub-app" data-hub-app={i}>
+          <img src={a.img} width="1920" height="1080" alt="" decoding="async" />
+        </div>
+      ))}
+    </div>
+
+    <svg class="hub-sys-lines" data-hub-lines aria-hidden="true"></svg>
+    <ul class="hub-sys" data-hub-sys aria-hidden="true">
+      {
+        nodes.map((n) => (
+          <li class={`hub-node hub-node--${n.key}`} data-hub-node={n.key}>
+            <span class="hub-node__name">{n.name}</span>
+            <span class="hub-node__sub">{n.sub}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="cap cb-cap" data-cap="c1">
+      <p class="cap__eyebrow cb-eyebrow">{caps.c1.eyebrow}</p>
+      <h2 class="cap__title">{caps.c1.title}</h2>
+      <p class="cap__sub">{caps.c1.sub}</p>
+    </div>
+    <div class="cap cb-cap" data-cap="c2">
+      <h2 class="cap__title">{caps.c2.title}</h2>
+      <p class="cap__sub">{caps.c2.sub}</p>
+    </div>
+    <div class="cap cb-cap cap--high" data-cap="c3">
+      <h2 class="cap__title">{caps.c3.title}</h2>
+      <p class="cap__sub">{caps.c3.sub}</p>
+    </div>
+    <div class="cap cb-cap" data-cap="c4">
+      <h2 class="cap__title">{caps.c4.title}</h2>
+    </div>
+    <div class="cap cb-cap" data-cap="c5">
+      <h2 class="cap__title">{caps.c5.title}</h2>
+      <p class="cap__sub">{caps.c5.sub}</p>
+    </div>
+    <div class="cap cb-cap" data-cap="c6">
+      <h2 class="cap__title">{caps.c6.title}</h2>
+      <p class="cap__sub">{caps.c6.sub}</p>
+    </div>
+    <div class="cap cb-cap cap--high" data-cap="c7">
+      <h2 class="cap__title">{caps.c7.title}</h2>
+      <p class="cap__sub">{caps.c7.sub}</p>
+    </div>
+    {
+      hubApps.map((a, i) => (
+        <div class="cap cb-cap hub-appcap" data-appcap={i}>
+          <p class="cap__eyebrow cb-eyebrow">App {i + 1} of {hubApps.length}</p>
+          <h2 class="cap__title">{a.name}</h2>
+          <p class="cap__sub">{a.sub}</p>
+        </div>
+      ))
+    }
+    <div class="cap cb-cap cap--high" data-cap="c9">
+      <h2 class="cap__title">{caps.c9.title}</h2>
+      <p class="cap__sub">{caps.c9.sub}</p>
+      <a class="cap__link" href={caseStudyHref}>Read the case study ›</a>
+    </div>
+  </div>
+
+  <!-- Static storyboard: no JS, or prefers-reduced-motion -->
+  <div class="storyboard sb-dark">
+    <div class="sb-panel">
+      <div class="sb-text">
+        <p class="cap__eyebrow cb-eyebrow">{caps.c1.eyebrow}</p>
+        <h2 class="cap__title">{caps.c1.title}</h2>
+        <p class="cap__sub">{caps.c1.sub}</p>
+      </div>
+      <div class="sb-visual sb-visual--kb"><KeyboardCluster /></div>
+    </div>
+    <div class="sb-panel">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.c2.title}</h2>
+        <p class="cap__sub">{caps.c2.sub}</p>
+      </div>
+      <div class="sb-visual sb-visual--dev"><DeskDeviceRig static="flat" /></div>
+    </div>
+    <div class="sb-panel">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.c3.title}</h2>
+        <p class="cap__sub">{caps.c3.sub}</p>
+      </div>
+      <div class="sb-visual sb-visual--exploded">
+        <div class="sb-exploded"><DeskDeviceRig static="exploded" ui={false} /></div>
+      </div>
+    </div>
+    <div class="sb-panel">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.c4.title}</h2>
+      </div>
+      <div class="sb-visual sb-states">
+        {
+          states.map((s) => (
+            <div class:list={['sb-state', `sb-state--${s.key}`]}>
+              <span class="sb-state__ring" />
+              <span class="sb-state__title">{s.title}</span>
+              <span class="sb-state__sub">{s.sub}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="sb-panel">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.c6.title}</h2>
+        <p class="cap__sub">{caps.c6.sub}</p>
+      </div>
+      <img class="sb-render" src={renders.hero} width="1600" height="1000" alt="3D render of the Claude Buddy desk hub: a grey 3D-printed dock holding a 5-inch screen, the round orange-ringed Dial and a post with three status lights." loading="lazy" />
+    </div>
+    <div class="sb-panel">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.c7.title}</h2>
+        <p class="cap__sub">{caps.c7.sub}</p>
+      </div>
+      <img class="sb-render" src={renders.exploded} width="1600" height="1000" alt="Exploded 3D render of the desk hub: tray, deck, screen housing, display, Raspberry Pi with cooler, SSD, Dial and light post pulled apart." loading="lazy" />
+    </div>
+    <div class="sb-panel">
+      <div class="sb-text">
+        <h2 class="cap__title">Seven apps on the big screen.</h2>
+        <p class="cap__sub">Real screenshots of the hub’s interface (it speaks Chinese), with made-up data.</p>
+      </div>
+      <div class="sb-apps">
+        {
+          hubApps.map((a) => (
+            <figure class="sb-app">
+              <img class="sb-app__screen" src={a.img} width="1920" height="1080" alt={`buddy-hub ${a.name} screen`} loading="lazy" />
+              <figcaption>
+                <strong>{a.name}</strong> {a.sub}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+    <div class="sb-panel sb-panel--end">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.c9.title}</h2>
+        <p class="cap__sub">{caps.c9.sub}</p>
+        <a class="cap__link" href={caseStudyHref}>Read the case study ›</a>
+      </div>
+      <ul class="sb-nodes">
+        {
+          nodes.map((n) => (
+            <li>
+              <strong>{n.name}</strong> {n.sub}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

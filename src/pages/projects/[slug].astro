@@ -1,0 +1,269 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pill from '../../components/Pill.astro';
+import Chapter from '../../components/chapters/Chapter.astro';
+import TileVisual from '../../components/projects/TileVisual.astro';
+import ConceptPreview from '../../components/projects/ConceptPreview.astro';
+import { allProjects, innerNav, type Project } from '../../lib/projects';
+import { site } from '../../lib/site';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const list = await allProjects();
+  return list.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prev: list[(i - 1 + list.length) % list.length],
+      next: list[(i + 1) % list.length],
+    },
+  }));
+}
+interface Props {
+  project: Project;
+  prev: Project;
+  next: Project;
+}
+const { project, prev, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+// any project with a chapter opens with it (flagships also get one on the home page)
+const isFlagship = !!d.chapter;
+const cover = d.tile?.visual;
+---
+
+<Base title={`${d.title} · ${site.name}`} description={d.tagline} navLinks={innerNav}>
+  {
+    isFlagship ? (
+      <>
+        <header class="case-hero case-hero--slim wrap">
+          <p class="case-hero__back">
+            <a href="/projects/">‹ All projects</a>
+          </p>
+          <h1 class="case-hero__title">{d.title}</h1>
+          <p class="case-hero__tagline">{d.tagline}</p>
+          <div class="pills case-hero__pills">
+            {d.status.map((s) => (
+              <Pill status={s} />
+            ))}
+          </div>
+        </header>
+        <Chapter project={project} />
+      </>
+    ) : (
+      <header class="case-hero wrap">
+        <p class="case-hero__back">
+          <a href="/projects/">‹ All projects</a>
+        </p>
+        <h1 class="case-hero__title">{d.title}</h1>
+        <p class="case-hero__tagline">{d.tagline}</p>
+        <div class="pills case-hero__pills">
+          {d.status.map((s) => (
+            <Pill status={s} />
+          ))}
+        </div>
+        {d.cover ? (
+          <figure class="case-photo" data-reveal="48">
+            <img src={d.cover.src} alt={d.cover.alt} />
+          </figure>
+        ) : (
+          cover && (
+            <div class:list={['case-cover', { 'case-cover--dark': d.tile?.theme === 'dark' }]} data-reveal="48">
+              <TileVisual visual={cover} large />
+            </div>
+          )
+        )}
+      </header>
+    )
+  }
+
+  <article class="case wrap">
+    <!-- 1. TL;DR -->
+    <section class="case-tldr" data-reveal="48">
+      <div>
+        <p class="case-k">Role</p>
+        <p class="case-v">{d.role}</p>
+        {d.period && <p class="case-v case-v--muted">{d.period}</p>}
+      </div>
+      <div>
+        <p class="case-k">Stack</p>
+        <ul class="case-stack">{d.stack.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div>
+        <p class="case-k">Status</p>
+        <div class="pills">{d.status.map((s) => <Pill status={s} />)}</div>
+      </div>
+      <div>
+        <p class="case-k">Links</p>
+        {
+          d.links.length ? (
+            <ul class="case-links">
+              {d.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label} ›</a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="case-v case-v--muted">Not public yet</p>
+          )
+        }
+      </div>
+    </section>
+
+    {
+      d.problem && (
+        <section class="case-sec" data-reveal="48">
+          <h2 class="case-h">The problem</h2>
+          <p class="case-p">{d.problem}</p>
+        </section>
+      )
+    }
+
+    {
+      d.insight && (
+        <section class="case-insight" data-reveal="48">
+          <p>{d.insight}</p>
+        </section>
+      )
+    }
+
+    {
+      d.numbers.length > 0 && (
+        <section class="case-numbers" data-reveal="48">
+          {d.numbers.map((n) => (
+            <div class="case-num">
+              <p class="case-num__v num">{n.value}</p>
+              <p class="case-num__l">{n.label}</p>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      d.built.length > 0 && (
+        <section class="case-sec" data-reveal="48">
+          <h2 class="case-h">What I built</h2>
+          <ul class="case-list">
+            {d.built.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      d.how.length > 0 && (
+        <section class="case-sec" data-reveal="48">
+          <h2 class="case-h">How it works</h2>
+          <ol class="case-flow">
+            {d.how.map((h, i) => (
+              <>
+                {i > 0 && <li class="case-flow__arrow" aria-hidden="true">→</li>}
+                <li class="case-flow__box">
+                  <span class="case-flow__title">{h.title}</span>
+                  {h.sub && <span class="case-flow__sub">{h.sub}</span>}
+                </li>
+              </>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      d.decisions.length > 0 && (
+        <section class="case-sec" data-reveal="48">
+          <h2 class="case-h">Decisions & trade-offs</h2>
+          <div class="case-decisions">
+            {d.decisions.map((x) => (
+              <div class="case-decision">
+                <h3>{x.title}</h3>
+                <p>{x.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      d.vision.length > 0 && (
+        <section class="case-sec" data-reveal="48">
+          <h2 class="case-h">What it should become</h2>
+          <ul class="case-list">
+            {d.vision.map((v) => (
+              <li>{v}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      d.preview && (
+        <section class="case-sec" data-reveal="48">
+          <h2 class="case-h">Preview of the finished thing</h2>
+          <figure class="case-preview">
+            <div class="case-preview__stage">
+              <ConceptPreview visual={d.preview.visual} />
+            </div>
+            <figcaption>
+              <span class="pill pill--grey">Concept</span> {d.preview.caption}
+            </figcaption>
+          </figure>
+        </section>
+      )
+    }
+
+    <section class="case-sec" data-reveal="48">
+      <h2 class="case-h">Status</h2>
+      <div class="pills">{d.status.map((s) => <Pill status={s} />)}</div>
+      {d.statusNote && <p class="case-p case-p--top">{d.statusNote}</p>}
+    </section>
+
+    {
+      d.next.length > 0 && (
+        <section class="case-sec" data-reveal="48">
+          <h2 class="case-h">What’s next</h2>
+          <ul class="case-list">
+            {d.next.map((n) => (
+              <li>{n}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      d.gallery.length > 0 && (
+        <section class="case-sec" data-reveal="48">
+          <h2 class="case-h">Gallery</h2>
+          <div class="case-gallery">
+            {d.gallery.map((g) => (
+              <figure>
+                <img src={g.src} alt={g.alt} loading="lazy" />
+                {g.caption && <figcaption>{g.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <div class="case-body"><Content /></div>
+
+    <nav class="case-pn" aria-label="More projects">
+      <a href={`/projects/${prev.id}/`} class="case-pn__a">
+        <span class="case-k">Previous</span>
+        <span class="case-pn__t">{prev.data.title}</span>
+      </a>
+      <a href={`/projects/${next.id}/`} class="case-pn__a case-pn__a--next">
+        <span class="case-k">Next</span>
+        <span class="case-pn__t">{next.data.title}</span>
+      </a>
+    </nav>
+  </article>
+</Base>

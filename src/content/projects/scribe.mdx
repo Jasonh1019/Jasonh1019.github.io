@@ -1,0 +1,29 @@
+---
+title: Scribe
+tagline: A drag-and-drop Mac app for transcribing long recordings with local Whisper.
+tier: featured
+order: 14
+status: [Shipped]
+statusNote: Finished in September 2026. Optional cloud providers are wired up but not yet tested with real keys.
+kind: [Software, ML/Data]
+stack: [Swift · SwiftUI, whisper.cpp · large-v3-turbo, ffmpeg]
+period: Sep 2026
+tile:
+  size: M
+  visual: waveform
+  meta: Mac app · Whisper GUI
+problem: >-
+  I record long lectures and meetings. Command-line Whisper works, but queuing a batch and getting clean text and subtitles back shouldn’t need a terminal.
+insight: A thin, honest wrapper beats a feature-rich one. It shows real progress, runs one batch at a time, and sends one notification at the end.
+numbers:
+  - { value: '7×', label: 'faster than real time on a fanless laptop' }
+  - { value: '0', label: 'third-party dependencies' }
+built:
+  - 'A drop-in queue: audio is converted to 16 kHz, transcribed locally, and saved next to the source as .txt, .srt and a Markdown file ready to paste into Claude.'
+  - 'A settings window for the model, language, chunk length and output location, with optional cloud transcription.'
+how:
+  - { title: 'Drop audio', sub: 'any format' }
+  - { title: 'ffmpeg', sub: '16 kHz WAV' }
+  - { title: 'whisper.cpp', sub: 'local' }
+  - { title: '.txt · .srt · .md', sub: 'next to source' }
+---

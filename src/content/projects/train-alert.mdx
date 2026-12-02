@@ -1,0 +1,34 @@
+---
+title: Train Alert
+tagline: Warns me before an Amtrak train blocks the crossing on my way out.
+tier: featured
+order: 8
+status: [In use]
+statusNote: Running since August 2026. It now feeds the crossing screen on Claude Buddy.
+kind: [Software, ML/Data]
+stack: [Python, GTFS · GTFS-Realtime, 511.org transit API]
+period: Aug 2026
+tile:
+  size: M
+  visual: crossing
+  meta: Realtime transit data
+problem: >-
+  A busy rail crossing near home can block the road for minutes. Timetables aren’t enough; I need to know where the train is right now.
+insight: Trains can only move along the track, so project the GPS position onto the track geometry instead of measuring straight-line distance.
+numbers:
+  - { value: '0.0 m', label: 'error projecting stations back onto the track' }
+  - { value: '~50%', label: 'false alerts avoided by filtering out connecting buses' }
+built:
+  - 'Live vehicle positions projected onto the GTFS track shape, which gives distance along the line and an estimated crossing time.'
+  - 'Fixes for two undocumented data traps: the operator code is not the one you would guess, and buses are mixed into the rail feed.'
+  - 'Ignores momentary empty feeds, and once a train has crossed, its crossing time never moves forward again.'
+how:
+  - { title: '511 realtime feed', sub: 'vehicle positions' }
+  - { title: 'Project onto track', sub: 'GTFS shapes' }
+  - { title: 'Predict crossing', sub: 'speed-aware' }
+  - { title: 'Notify + Buddy', sub: 'Mac and desk device' }
+decisions:
+  - { title: 'Verify the feed, not the docs', body: 'I compared the data against real trains to find the operator-code mix-up and the bus routes. Neither one is in any documentation.' }
+next:
+  - 'Move the predictor onto the Raspberry Pi hub entirely.'
+---

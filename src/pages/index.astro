@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Intro from '../components/home/Intro.astro';
+import Chapter from '../components/chapters/Chapter.astro';
+import Bento from '../components/home/Bento.astro';
+import Proof from '../components/home/Proof.astro';
+import About from '../components/home/About.astro';
+import Contact from '../components/home/Contact.astro';
+import { allProjects, featured, flagships, homeNav, proofLines } from '../lib/projects';
+
+const list = await allProjects();
+const chapters = flagships(list);
+---
+
+<Base navLinks={homeNav(list)}>
+  <Hero />
+  <Intro />
+  {chapters.map((p) => <Chapter project={p} />)}
+  <Bento projects={featured(list)} />
+  <Proof lines={proofLines(list)} />
+  <About />
+  <Contact />
+</Base>

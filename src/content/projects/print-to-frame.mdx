@@ -1,0 +1,27 @@
+---
+title: Print-to-Frame
+tagline: Lays out photos at exact physical sizes, so a printer with no scaling control still prints frame-ready.
+tier: featured
+order: 13
+status: [Shipped]
+statusNote: Finished in August 2026. It’s a single HTML file that works offline.
+kind: [Web]
+stack: [Canvas 2D, Single-file HTML, No dependencies]
+period: Aug 2026
+tile:
+  size: M
+  visual: print-sheet
+  meta: Web tool
+problem: >-
+  My printer always scales the page a little, so a “4×6” print never fits a 4×6 frame.
+insight: Bake the exact physical size into the image at a calibrated DPI. Then the printer has nothing left to scale.
+built:
+  - 'One drawing function shared by the preview and the export, so they can never disagree.'
+  - 'Geometry kept in inches internally; switching units only changes the display.'
+  - 'A grid mode laid out as a true lattice, so every cut runs edge to edge on a guillotine trimmer.'
+  - 'A free DPI field that doubles as the printer’s calibration knob.'
+how:
+  - { title: 'Photos + sizes', sub: 'inches' }
+  - { title: 'paint()', sub: 'one path for both' }
+  - { title: 'Full-sheet PNG', sub: 'paper × DPI' }
+---

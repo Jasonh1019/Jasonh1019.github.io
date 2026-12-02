@@ -1,0 +1,60 @@
+/* Design tokens (prompt §3). Everything visual reads from these. */
+:root {
+  /* colour */
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --ink-2: #616166;
+  --ink-3: #6e6e73;
+  --hairline: #d2d2d7;
+  --black: #000000;
+  --dark-2: #1c1c1e;
+  --dark-3: #2c2c2e;
+  --on-dark: #f5f5f7;
+  --on-dark-2: #a1a1a6;
+  --on-dark-3: #8e8e93;
+  --accent: #0071e3;
+  --link: #0066cc;
+  --state-blue: #0a84ff;
+  --state-amber: #ff9f0a;
+  --state-green: #30d158;
+  --state-cyan: #64d2ff;
+
+  /* pills */
+  --pill-green-fg: #1e7a3a;
+  --pill-green-bg: #e8f7ec;
+  --pill-amber-fg: #8a5200;
+  --pill-amber-bg: #fff4e5;
+  --pill-grey-fg: #3a3a3c;
+  --pill-grey-bg: #f2f2f7;
+
+  /* type */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter Variable', Inter, system-ui,
+    sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* layout */
+  --max: 1120px;
+  --gutter: 24px;
+  --section-y: 128px;
+  --r-tile: 28px;
+  --r-card: 32px;
+  --r-list: 24px;
+  --r-key: 10px;
+
+  /* shadow */
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.08);
+  --shadow-device: 0 30px 60px rgba(0, 0, 0, 0.18);
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --t-hover: 350ms;
+
+  --nav-h: 48px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --section-y: 80px;
+  }
+}

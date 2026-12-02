@@ -1,0 +1,61 @@
+---
+title: Claude Buddy
+tagline: A status light for my AI coding agent that grew into a desk device and a home hub.
+tier: flagship
+order: 1
+status: [In daily use]
+statusNote: In daily use since September 2026. The Dial runs firmware build 32 and now sits on a Raspberry Pi desk hub. I still add features most weeks.
+kind: [Hardware, Software]
+stack: [C++ · ESP32-S3 firmware, Swift · macOS daemon, Python · Raspberry Pi service, IOKit · HID · SMC, Home Assistant · Matter]
+period: Sep 2026 – now
+links:
+  - { label: 'Code (private repo)', href: 'https://github.com/Jasonh1019' }
+chapter: { component: ClaudeBuddyChapter, theme: dark, navLabel: Claude Buddy }
+proof:
+  - { headline: 'Every day.', detail: 'Claude Buddy lights up on my desk whenever Claude Code is working.', rank: 10 }
+problem: >-
+  When an AI agent works for minutes at a time, you end up switching back to check on it. I wanted to know
+  whether it was thinking, writing, waiting for me or finished, without leaving what I was doing.
+insight: The tool phase lasts about a second and generation lasts up to a minute, so “calm by default, a burst per action” is the only mapping that reads at a glance.
+numbers:
+  - { value: '32', label: 'firmware builds shipped to the device' }
+  - { value: '230+', label: 'commits across the firmware and the Pi hub' }
+  - { value: '1.5 s', label: 'minimum hold, so a 1 s tool call is still visible' }
+built:
+  - 'CapsLED, a macOS daemon that turns Claude Code hooks into a state machine and drives the Caps Lock LED with software PWM (about 3.7 ms per HID write).'
+  - 'The MagSafe charging light as a second signal: green while working, amber when the agent needs me. It is an SMC key written by a small root helper.'
+  - 'Firmware for an M5Stack Dial (ESP32-S3): a status face plus clocks, timers, calendar, media keys, weather and a rail-crossing alert. All drawing is anti-aliased and fonts are smooth VLW.'
+  - 'A serial link that never toggles DTR/RTS, because the ESP32-S3 treats that as a reset. The protocol is versioned, and the Mac only sends commands the firmware advertises.'
+  - 'A Raspberry Pi hub with a 5-inch touch screen: lights over Home Assistant and Matter, an ADS-B flight radar, air quality, presence-based automations and a phone dashboard over Tailscale.'
+how:
+  - { title: 'Claude Code hooks', sub: 'prompt · tool · notification · stop' }
+  - { title: 'CapsLED state machine', sub: 'merges every session' }
+  - { title: 'Outputs', sub: 'Caps Lock · MagSafe · serial' }
+  - { title: 'Dial + Pi hub', sub: 'ring, lights, big screen' }
+decisions:
+  - { title: 'Do it on the device when you can', body: 'Clocks, timers and settings live on the Dial. Anything that needs data (calendar, trains, Claude status) is computed on the Mac or the Pi and only displayed on the device.' }
+  - { title: 'Measure before you map', body: 'My first mapping made the device breathe fast nearly all the time. Timing real sessions showed why, and the flipped mapping now reads at a glance.' }
+  - { title: 'Settings that survive upgrades', body: 'New settings are only ever appended: each version extends the last, so a firmware update never wipes my brightness, watch face or knob direction.' }
+next:
+  - 'A real-time clock battery for the Pi, so the time is right after a power cut.'
+  - 'A “control island” beside the Dial with a physical key — sketched, not yet printed.'
+cover:
+  src: /images/hub/hub-front.webp
+  alt: '3D render of the Claude Buddy desk hub from the front.'
+gallery:
+  - src: /images/hub/hub-hero.webp
+    alt: '3D render of the desk hub at an angle: 5-inch screen with the clock app, the Dial with a watch face, and three lit status lights.'
+    caption: 'Rendered in real time from the dock’s own CAD files, so every edge and vent is the printed part.'
+  - src: /images/hub/hub-exploded.webp
+    alt: 'Exploded render: tray, deck, vented housing, display, Raspberry Pi with cooler, SSD, Dial and light post pulled apart.'
+    caption: 'Nine printed parts that snap together around off-the-shelf hardware.'
+  - src: /images/hub/hub-side.webp
+    alt: 'Side render showing the 20-degree recline of the screen and the light post.'
+    caption: 'The screen leans back 20°; the Dial sits at 30° so it faces you when you sit down.'
+  - src: /images/hub/hub-back.webp
+    alt: 'Back render: vented cover over the Pi, the USB SSD in its slot, and the back of the light post.'
+    caption: 'From the back: vents over the Pi and its SSD standing in a printed slot.'
+  - src: /images/hub/hub-dial.webp
+    alt: 'Close-up render of the M5Stack Dial with an orange bezel and a watch face.'
+    caption: 'The Dial runs my own firmware: clock faces, timers, media keys and the status ring.'
+---

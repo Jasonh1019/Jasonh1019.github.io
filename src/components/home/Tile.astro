@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Pill from '../Pill.astro';
+import TileVisual from '../projects/TileVisual.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const d = project.data;
+const tile = d.tile!;
+---
+
+<!-- The cell takes the scroll reveal; the link inside takes the hover lift, so they never fight. -->
+<div class:list={['tile-cell', `tile-cell--${tile.size}`]} data-tile>
+  <a class:list={['tile', `tile--${tile.size}`, `tile--${tile.theme}`]} href={`/projects/${project.id}/`}>
+    <div class="tile__text">
+      <p class="tile__meta">
+        <span>{tile.meta}</span>
+        {d.status.map((s) => <Pill status={s} />)}
+      </p>
+      <h3 class="tile__title">{d.title}</h3>
+      {tile.size !== 'M' && tile.desc && <p class="tile__desc">{tile.desc}</p>}
+    </div>
+    <div class="tile__visual">
+      <TileVisual visual={tile.visual} />
+    </div>
+  </a>
+</div>

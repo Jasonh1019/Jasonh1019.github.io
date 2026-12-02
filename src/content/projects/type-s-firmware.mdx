@@ -1,0 +1,39 @@
+---
+title: Backup Camera Teardown
+tagline: Reading the firmware out of a wireless backup-camera screen to give it a custom UI.
+tier: featured
+order: 4
+status: [Paused]
+statusNote: The original firmware is dumped and verified, and I’ve mapped its layout and UI images. I stopped before decrypting the main program; a custom UI from the plaintext image region is next.
+kind: [Hardware]
+stack: [Flipper Zero app (C), SPI flash · SFDP, USB mass-storage / SCSI probing, Python analysis tools]
+period: Nov 2026
+tile:
+  size: W
+  visual: flash-chip
+  meta: Hardware reverse engineering
+  desc: I opened the screen, found the flash chip and read all 16 MB with a Flipper Zero app I wrote.
+problem: >-
+  The screen in my car is always on and too bright, and it has no auto-brightness. The maker publishes no firmware for it,
+  so the only way to change its behavior is to read what’s already on the chip.
+insight: A USB port that shows up as an empty disk is usually an update slot, and you can’t read firmware back through it.
+numbers:
+  - { value: '16 MB', label: 'SPI flash read twice, with matching SHA-256' }
+  - { value: '5E 40 18', label: 'JEDEC ID that no off-the-shelf tool supported' }
+built:
+  - 'Read-only USB probes first, with an allow-listed set of SCSI commands. They showed the USB port only accepts firmware updates and can’t read anything back.'
+  - 'A teardown to identify the main chip and the flash chip, then an in-circuit clip read.'
+  - 'A custom read-only SPI app for the Flipper Zero, because neither the Flipper’s chip table nor flashrom knew this Zbit part.'
+  - 'Analysis tools that mapped the partition table, the scrambled program region and the plaintext UI images (8-bit indexed, stored rotated 90°).'
+how:
+  - { title: 'USB probe', sub: 'read-only SCSI' }
+  - { title: 'Teardown', sub: 'find the flash' }
+  - { title: 'Flipper SPI dump', sub: 'two matching reads' }
+  - { title: 'Map + extract', sub: 'partitions · UI assets' }
+decisions:
+  - { title: 'Read-only, one step at a time', body: 'Nothing was ever written to the device. Every step was a read, checked against a second read, and the original image is backed up off the device.' }
+  - { title: 'Knowing when to stop', body: 'The program code is scrambled, so I deliberately stopped trying to decrypt it. Custom UI only touches the plaintext image region.' }
+next:
+  - 'Custom UI assets from the plaintext region.'
+  - 'An external sensor board for auto-brightness, rather than patching code.'
+---

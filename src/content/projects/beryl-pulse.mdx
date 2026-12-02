@@ -1,0 +1,35 @@
+---
+title: Beryl Pulse
+tagline: A Mac dashboard and control panel for my travel router, with live speed drawn in the Dock icon.
+tier: featured
+order: 10
+status: [In use]
+statusNote: The read-only dashboard is in daily use. Hotel Wi-Fi repeater mode and the full control window are built; I haven’t yet tested writing settings to the real router.
+kind: [Software]
+stack: [Swift · SwiftUI, SSH, OpenWrt ubus · Lua]
+period: Nov 2026
+tile:
+  size: M
+  visual: net-speed
+  meta: Mac app · networking
+problem: >-
+  The router’s web admin is slow to reach and hard to read. I wanted to see who is connected and how fast the line is,
+  and to switch to hotel Wi-Fi, without a browser tab or storing the admin password.
+insight: Call the router’s own admin functions over SSH, so the app never needs the password and never fights the router’s own config layer.
+numbers:
+  - { value: '~0.1 s', label: 'per call to the router’s admin functions' }
+  - { value: '3 min', label: 'auto-revert window for risky changes' }
+built:
+  - 'A Dock icon that draws live throughput and online state, plus a dashboard of clients, speeds and offline alerts.'
+  - 'Hotel Wi-Fi repeater mode: scan, join and forget networks. Saved passwords stay on the router and never reach the Mac.'
+  - 'A control window with an explanation next to every setting. Risky settings sit in an expert mode, and any change that could drop the connection reverts after 3 minutes unless I confirm it.'
+how:
+  - { title: 'SSH key', sub: 'no admin password' }
+  - { title: 'Router functions', sub: 'allow-listed Lua' }
+  - { title: 'Backup first', sub: 'before every write' }
+  - { title: 'Dock + window', sub: 'live state' }
+decisions:
+  - { title: 'Every write is reversible', body: 'A config backup is taken before every change, writes are checked against an allow-list on the router itself, and connection-breaking changes undo themselves.' }
+next:
+  - 'Test real writes on the router.'
+---

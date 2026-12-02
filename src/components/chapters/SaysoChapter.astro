@@ -1,0 +1,251 @@
+---
+/**
+ * Chapter 2 — Sayso (light, pinned, scrubbed).
+ * Story: hold a key on a MacBook → dive into the key → a voice wave is born from it →
+ * words arrive as spoken → filler words strike out and collapse, punctuation and
+ * capitals arrive → the sentence flies into an app window in 0.88 s → the same
+ * sentence changes tone per app → the benchmark draws itself → the Mac window
+ * becomes an iPhone keyboard and a Watch.
+ */
+import Phone from '../devices/Phone.astro';
+
+interface Props {
+  id?: string;
+  caseStudyHref?: string;
+}
+const { id = 'sayso', caseStudyHref = '/projects/sayso/' } = Astro.props;
+
+const caps = {
+  s1: { eyebrow: 'Sayso · Mac + iPhone', title: 'Hold a key. Just talk.', sub: 'Right Option is the talk key. Sayso listens for as long as you hold it.' },
+  s2: { title: 'It writes what you meant.', sub: 'Filler words go. Punctuation and capitals arrive. My own vocabulary is kept, in Chinese and English.' },
+  s3: { title: 'At the cursor in under a second.', sub: 'Let go of the key and the finished text is pasted into whatever app you’re in.' },
+  s4: { title: 'The right tone for every app.', sub: 'Formal in Mail, casual in Messages, terse in the terminal. Picked automatically from the app in front.' },
+  s5: { title: 'Measured, not guessed.', sub: 'An AI judge scores every change against the paid app on 609 real side-by-side samples. A change ships only if meaning holds.' },
+  s6: { title: 'Then it left the Mac.', sub: 'On iPhone, whatever you say lands as a to-do, an event or an idea, and Flow keeps you on one thing at a time. A keyboard and a Watch recorder come with it.' },
+};
+
+// one dictation, as heard and as written
+const words: { raw: string; pol?: string; f?: boolean }[] = [
+  { raw: 'um', f: true },
+  { raw: 'so', f: true },
+  { raw: 'like', f: true },
+  { raw: 'can', pol: 'Can' },
+  { raw: 'we' },
+  { raw: 'move' },
+  { raw: 'the' },
+  { raw: 'sync' },
+  { raw: 'to' },
+  { raw: 'thursday', pol: 'Thursday?' },
+  { raw: 'i', f: true },
+  { raw: 'guess', f: true },
+  { raw: 'cause', f: true },
+  { raw: 'the', pol: 'The' },
+  { raw: 'demo' },
+  { raw: 'isnt', pol: 'isn’t' },
+  { raw: 'ready', pol: 'ready yet.' },
+];
+const apps = [
+  { key: 'notes', name: 'Notes', tone: 'Default' },
+  { key: 'mail', name: 'Mail', tone: 'Formal' },
+  { key: 'messages', name: 'Messages', tone: 'Casual' },
+  { key: 'terminal', name: 'Terminal', tone: 'Technical' },
+];
+type K = string | { l: string; w: number; talk?: boolean };
+const rows: K[][] = [
+  ['K', 'L', ';', '’', { l: 'return', w: 118 }],
+  ['M', ',', '.', '/', { l: 'shift', w: 154 }],
+  [{ l: 'command', w: 88 }, { l: 'option', w: 64, talk: true }, '◀\uFE0E', '▲▼', '▶\uFE0E'],
+];
+const bars = Array.from({ length: 36 }, (_, i) => i);
+const pipe = ['Record', 'Transcribe', 'Polish', 'Paste'];
+---
+
+<section
+  class="chapter chapter--light so"
+  id={id}
+  data-chapter="sayso"
+  data-nav-theme="light"
+  style="--chapter-h: 5000px"
+  aria-label="Sayso"
+>
+  <div class="stage so-stage" data-stage>
+    <div class="anchor so-anchor">
+      <div class="so-scale" data-so-scale>
+        <!-- the right side of a MacBook keyboard; the dive goes into the Option key -->
+        <div class="so-kb" data-kb aria-hidden="true">
+          {
+            rows.map((row) => (
+              <div class="so-kb__row">
+                {row.map((k) =>
+                  typeof k === 'string' ? (
+                    <span class="so-key">{k}</span>
+                  ) : (
+                    <span class:list={['so-key', { 'so-key--talk': k.talk }]} style={`width:${k.w}px`} data-talk={k.talk ? '' : undefined}>
+                      {k.talk && <span class="so-key__glow" data-talk-glow />}
+                      {k.talk && <span class="so-key__sym">⌥</span>}
+                      <span class="so-key__l">{k.l}</span>
+                    </span>
+                  ),
+                )}
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="so-bloom" data-bloom aria-hidden="true"></div>
+
+        <div class="so-wave" data-wave aria-hidden="true">
+          {bars.map(() => <span />)}
+        </div>
+
+        <!-- the app window the text lands in -->
+        <div class="so-window" data-window aria-hidden="true">
+          <div class="so-window__bar">
+            <span class="so-dots"><i /><i /><i /></span>
+            <span class="so-window__names">
+              {apps.map((a) => <span class="so-window__name" data-appname={a.key}>{a.name}</span>)}
+            </span>
+          </div>
+          <div class="so-window__body">
+            <div class="so-body so-body--notes" data-body="notes">
+              <p class="so-doc-title">Monday</p>
+            </div>
+            <div class="so-body so-body--mail" data-body="mail">
+              <p class="so-mail-meta"><span>To</span> Design team</p>
+              <p class="so-mail-meta"><span>Subject</span> This week’s sync</p>
+              <p class="so-body__text">Would it be possible to move our sync to Thursday? The demo isn’t quite ready yet.</p>
+            </div>
+            <div class="so-body so-body--messages" data-body="messages">
+              <p class="so-bubble">can we move the sync to thursday? demo’s not ready yet</p>
+            </div>
+            <div class="so-body so-body--terminal" data-body="terminal">
+              <p><span class="so-prompt">~/demo $</span> git commit -m "Move sync to Thursday: demo not ready"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- the dictation itself: heard, then written -->
+        <p class="so-text" data-text aria-hidden="true">
+          {
+            words.map((w) => (
+              <span class="so-w" data-f={w.f ? '' : undefined} data-pol={w.pol ? '' : undefined}>
+                <span class="so-w__raw">{w.raw}</span>
+                {w.pol && <span class="so-w__pol">{w.pol}</span>}
+              </span>
+            ))
+          }
+        </p>
+
+        <div class="so-pipe" data-pipe aria-hidden="true">
+          {pipe.map((p, i) => <span class="so-pipe__step" data-step={i}>{p}</span>)}
+          <span class="so-pipe__time num" data-counter>0.00 s</span>
+        </div>
+        <div class="so-tones" data-tones aria-hidden="true">
+          {apps.map((a) => <span class="so-tone" data-tone={a.key}>{a.tone}</span>)}
+        </div>
+
+        <div class="so-chart" data-chart aria-hidden="true">
+          <p class="so-chart__label">Formatting score vs. the paid app</p>
+          <p class="so-chart__big num" data-score>73.2</p>
+          <svg viewBox="0 0 520 300" class="so-chart__svg">
+            {[75, 80, 85].map((v) => <line x1="40" x2="500" y1={260 - (v - 70) * 14} y2={260 - (v - 70) * 14} class="so-grid" />)}
+            {[75, 80, 85].map((v) => <text x="30" y={264 - (v - 70) * 14} class="so-axis">{v}</text>)}
+            <path class="so-line" data-line pathLength="1" d="M80 215.2 L 270 121.4 L 460 96.2" />
+            {
+              [
+                [80, 215.2, 'Baseline', '73.2'],
+                [270, 121.4, 'Style guide', '79.9'],
+                [460, 96.2, 'Paragraphs', '81.7'],
+              ].map(([x, y, l, v]) => (
+                <g data-point>
+                  <circle cx={x} cy={y} r="7" />
+                  <text x={x} y={Number(y) - 18} text-anchor="middle" class="so-pt">{v}</text>
+                  <text x={x} y="290" text-anchor="middle" class="so-axis">{l}</text>
+                </g>
+              ))
+            }
+          </svg>
+          <p class="so-chart__note">Meaning score held at about 83 throughout.</p>
+        </div>
+
+        <!-- real iPhone screens (simulator, made-up data): the Today board and Flow -->
+        <div class="so-phone" data-phone aria-hidden="true">
+          <Phone size="chapter" screenSrc="/images/sayso/today.webp" />
+        </div>
+        <div class="so-phone so-phone--b" data-phone2 aria-hidden="true">
+          <Phone size="chapter" screenSrc="/images/sayso/flow.webp" />
+        </div>
+      </div>
+    </div>
+
+    {
+      (['s1', 's2', 's3', 's4', 's5', 's6'] as const).map((k) => (
+        <div class="cap so-cap" data-cap={k}>
+          {k === 's1' && <p class="cap__eyebrow so-eyebrow">{caps.s1.eyebrow}</p>}
+          <h2 class="cap__title">{caps[k].title}</h2>
+          <p class="cap__sub">{caps[k].sub}</p>
+        </div>
+      ))
+    }
+    <div class="sw-end so-end" data-cap="end">
+      <span class="pill pill--green">In daily use</span>
+      <span class="sw-end__stack">Swift · macOS · iOS · keyboard extension · watchOS · speech-to-text · Claude</span>
+      <a class="sw-end__link" href={caseStudyHref}>Read the case study ›</a>
+    </div>
+  </div>
+
+  <!-- Static storyboard: no JS, or prefers-reduced-motion -->
+  <div class="storyboard sb-light">
+    <div class="sb-panel">
+      <div class="sb-text">
+        <p class="cap__eyebrow so-eyebrow">{caps.s1.eyebrow}</p>
+        <h2 class="cap__title">{caps.s1.title}</h2>
+        <p class="cap__sub">{caps.s1.sub}</p>
+      </div>
+    </div>
+    <div class="sb-panel">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.s2.title}</h2>
+        <p class="cap__sub">{caps.s2.sub}</p>
+      </div>
+      <div class="sb-so-text">
+        <p class="sb-so-raw">um so like can we move the sync to thursday i guess cause the demo isnt ready</p>
+        <p class="sb-so-pol">Can we move the sync to Thursday? The demo isn’t ready yet.</p>
+      </div>
+    </div>
+    <div class="sb-panel">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.s3.title}</h2>
+        <p class="cap__sub">{caps.s3.sub} Measured: 0.88 s.</p>
+      </div>
+    </div>
+    <div class="sb-panel">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.s4.title}</h2>
+        <p class="cap__sub">{caps.s4.sub}</p>
+      </div>
+      <ul class="sb-so-tones">
+        <li><strong>Mail</strong> Would it be possible to move our sync to Thursday? The demo isn’t quite ready yet.</li>
+        <li><strong>Messages</strong> can we move the sync to thursday? demo’s not ready yet</li>
+        <li><strong>Terminal</strong> git commit -m "Move sync to Thursday: demo not ready"</li>
+      </ul>
+    </div>
+    <div class="sb-panel">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.s5.title}</h2>
+        <p class="cap__sub">{caps.s5.sub} Formatting: 73.2 → 79.9 → 81.7.</p>
+      </div>
+    </div>
+    <div class="sb-panel sb-panel--end">
+      <div class="sb-text">
+        <h2 class="cap__title">{caps.s6.title}</h2>
+        <p class="cap__sub">{caps.s6.sub}</p>
+        <a class="cap__link" href={caseStudyHref}>Read the case study ›</a>
+      </div>
+      <div class="sb-so-phones">
+        <img src="/images/sayso/today.webp" width="603" height="1311" alt="Sayso on iPhone: the Today board with the day’s most important tasks, a Flow button and the events." loading="lazy" />
+        <img src="/images/sayso/flow.webp" width="603" height="1311" alt="Sayso on iPhone: Flow mode, focused on one task with a 50-minute timer." loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>

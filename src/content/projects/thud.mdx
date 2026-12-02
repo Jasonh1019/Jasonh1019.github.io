@@ -1,0 +1,39 @@
+---
+title: Thud
+tagline: Finds the one second that matters in hours of parked dashcam footage.
+tier: featured
+order: 5
+status: [In use]
+statusNote: The Mac app is finished and I use it on my own clips. Next are risk grading and an iPhone version.
+kind: [Software, ML/Data]
+stack: [Swift · SwiftUI, AVFoundation, Lucas–Kanade optical flow, MTAudioProcessingTap]
+period: Oct – Nov 2026
+tile:
+  size: W
+  visual: dashcam-spike
+  meta: Mac app · signal processing
+  desc: Drag in a locked parking clip and it jumps to the bump, using sound plus camera shake.
+problem: >-
+  My dashcam locks a 3-minute clip whenever something bumps the parked car, but it doesn’t say when. Scrubbing three camera angles to find it takes forever.
+insight: A passing car makes the front camera look like it shook. Real impacts shake the rear camera too.
+numbers:
+  - { value: '3', label: 'cameras analysed and played in sync' }
+  - { value: '~25 s', label: 'to scan a 3-minute clip' }
+  - { value: '0.000 s', label: 'measured drift between the synced players' }
+built:
+  - 'Event detection that uses sound as the main clue and a sudden camera jolt as supporting evidence. It ignores keyframe pulses, headlight changes and the dashcam’s timestamp overlay.'
+  - 'Works with the combined three-camera video or with three separate files, matched by start time to within ±2 seconds.'
+  - 'Three players locked to one host clock, so every angle plays together without stutter.'
+  - 'A library with stars, false-positive marks and per-clip volume. Audio is boosted with a compressor because dashcam recordings are very quiet.'
+how:
+  - { title: 'Import clip', sub: 'SD card or file' }
+  - { title: 'Audio + motion', sub: 'per camera' }
+  - { title: 'Merge evidence', sub: 'overlapping events → one' }
+  - { title: 'Highlight + export', sub: 'synced 3-up playback' }
+decisions:
+  - { title: 'No G-sensor data? Use what’s there', body: 'The MP4s don’t include the accelerometer track, so the detector is built on audio and video only.' }
+  - { title: 'Cross-camera confirmation', body: 'Motion only counts if a camera facing a different direction sees it too. That removed most false positives.' }
+next:
+  - 'Risk grading for each event.'
+  - 'An iPhone version on the same platform-independent core.'
+---

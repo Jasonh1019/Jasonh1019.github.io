@@ -1,0 +1,170 @@
+---
+/**
+ * Chapter 2 — Say Where (prompt §4.5 / §5.5).
+ * Story: start inside the app (giant text filling the screen) → pull out to the
+ * phone → it turns toward a speedometer → as speed climbs, the app rewrites its
+ * sentence for walking, city streets and the highway.
+ */
+import Phone from '../devices/Phone.astro';
+
+interface Props {
+  id?: string;
+  caseStudyHref?: string;
+}
+const { id = 'say-where', caseStudyHref = '/projects/say-where/' } = Astro.props;
+
+// Example sentences follow the real app's phrasing rules (speed bands 4.5 / 45 mph).
+const modes = [
+  {
+    key: 'foot',
+    micro: 'On foot',
+    tone: 'green',
+    sentence: 'I’m at 2120 Oxford Street, about 200 feet north of the library.',
+    fresh: '● Updated just now',
+    eyebrow: 'Under 4.5 mph',
+    eyebrowColor: '#1E7A3A',
+    h3: 'On foot, it adds what you can see.',
+    p: 'Full address, plus how far and which way from the nearest landmark.',
+    mph: 2,
+  },
+  {
+    key: 'streets',
+    micro: 'On streets',
+    tone: 'cyan',
+    sentence: 'I’m on the 2100 block of Shattuck Avenue, in Berkeley.',
+    fresh: '● Updated 1s ago',
+    eyebrow: '4.5 to 45 mph',
+    eyebrowColor: '#00668A',
+    h3: 'On streets, the block is enough.',
+    p: 'Street name and block. A single house number would already be behind you.',
+    mph: 25,
+  },
+  {
+    key: 'highway',
+    micro: 'On the highway',
+    tone: 'amber',
+    sentence: 'I’m on Interstate 580 East, in Oakland.',
+    fresh: '● Updated 2s ago',
+    eyebrow: '45 mph and up',
+    eyebrowColor: '#8A5200',
+    h3: 'On the highway, house numbers are noise.',
+    p: 'Road and direction, spelled out the way a dispatcher hears it: “Interstate 580 East.”',
+    mph: 65,
+  },
+];
+---
+
+<section
+  class="chapter chapter--light sw"
+  id={id}
+  data-chapter="say-where"
+  data-nav-theme="light"
+  style="--chapter-h: 3400px"
+  aria-label="Say Where"
+>
+  <div class="stage sw-stage" data-stage>
+    <div class="sw-road" data-road aria-hidden="true">
+      <span class="sw-lane" data-lane style="top:0"></span>
+      <span class="sw-lane" data-lane style="top:30px"></span>
+      <span class="sw-hair"></span>
+    </div>
+
+    <div class="anchor sw-anchor">
+      <div class="sw-phone-persp">
+        <div class="sw-phone" data-phone data-nav-surface="dark">
+          <Phone size="chapter">
+            {
+              modes.map((m) => (
+                <div class="sw-screen" data-screen={m.key}>
+                  <p class:list={['t-micro', 'sw-micro', `sw-micro--${m.tone}`]}>{m.micro}</p>
+                  <p class="sw-sentence">{m.sentence}</p>
+                  <p class="sw-fresh">{m.fresh}</p>
+                </div>
+              ))
+            }
+          </Phone>
+        </div>
+      </div>
+    </div>
+
+    <div class="sw-panel" data-panel aria-hidden="true">
+      <p class="sw-panel__label">Your speed</p>
+      <p class="sw-speed">
+        <span class="sw-speed__num num" data-counter>0</span>
+        <span class="sw-speed__unit">mph</span>
+      </p>
+      <div class="sw-panel__texts">
+        {
+          modes.map((m) => (
+            <div class="sw-ptext" data-ptext={m.key}>
+              <p class="sw-ptext__eyebrow" style={`color:${m.eyebrowColor}`}>
+                {m.eyebrow}
+              </p>
+              <h3 class="t-panel">{m.h3}</h3>
+              <p class="sw-ptext__p">{m.p}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="cap sw-cap" data-cap="q1">
+      <p class="cap__eyebrow sw-eyebrow">Say Where · iOS</p>
+      <h2 class="cap__title sw-title">Where you are, in one sentence.</h2>
+    </div>
+
+    <div class="sw-end" data-cap="q2">
+      <span class="pill pill--grey">Prototype · paused</span>
+      <span class="sw-end__stack">SwiftUI · CoreLocation · zero dependencies · no backend</span>
+      <a class="sw-end__link" href={caseStudyHref}>Read the case study ›</a>
+    </div>
+  </div>
+
+  <!-- Static storyboard: no JS, or prefers-reduced-motion -->
+  <div class="storyboard sb-light">
+    <div class="sb-panel">
+      <div class="sb-text">
+        <p class="cap__eyebrow sw-eyebrow">Say Where · iOS</p>
+        <h2 class="cap__title sw-title">Where you are, in one sentence.</h2>
+      </div>
+      <div class="sb-visual sb-inside">
+        <p class="t-micro sw-micro sw-micro--green">On foot</p>
+        <p class="sb-inside__sentence">{modes[0].sentence}</p>
+      </div>
+    </div>
+    {
+      modes.map((m) => (
+        <div class="sb-panel sb-mode">
+          <div class="sb-mode__phone">
+            <Phone size="chapter">
+              <div class="sw-screen sw-screen--static">
+                <p class:list={['t-micro', 'sw-micro', `sw-micro--${m.tone}`]}>{m.micro}</p>
+                <p class="sw-sentence">{m.sentence}</p>
+                <p class="sw-fresh">{m.fresh}</p>
+              </div>
+            </Phone>
+          </div>
+          <div class="sb-mode__text">
+            <p class="sw-panel__label">Your speed</p>
+            <p class="sw-speed">
+              <span class="sw-speed__num num">{m.mph}</span>
+              <span class="sw-speed__unit">mph</span>
+            </p>
+            <p class="sw-ptext__eyebrow" style={`color:${m.eyebrowColor}`}>
+              {m.eyebrow}
+            </p>
+            <h3 class="t-panel">{m.h3}</h3>
+            <p class="sw-ptext__p">{m.p}</p>
+          </div>
+        </div>
+      ))
+    }
+    <div class="sb-panel sb-panel--end">
+      <div class="sw-end sw-end--static">
+        <span class="pill pill--grey">Prototype · paused</span>
+        <span class="sw-end__stack">SwiftUI · CoreLocation · zero dependencies · no backend</span>
+        <a class="sw-end__link" href={caseStudyHref}>Read the case study ›</a>
+      </div>
+    </div>
+  </div>
+</section>

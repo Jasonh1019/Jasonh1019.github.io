@@ -1,0 +1,62 @@
+---
+/**
+ * A phone frame with a slot for its screen. Two sizes:
+ *  - mini:    160 × 330, 7 px bezel, screen radius 24   (hero)
+ *  - chapter: 280 × 580, 11 px bezel, outer 48 / screen 38 (Say Where chapter)
+ * Pass `screenSrc` (image or poster) to show a real screen recording later;
+ * the slot content is then laid over it only if you keep it.
+ */
+interface Props {
+  size?: 'mini' | 'chapter';
+  screenSrc?: string;
+  class?: string;
+}
+const { size = 'chapter', screenSrc, class: cls } = Astro.props;
+---
+
+<div class:list={['phone', `phone--${size}`, cls]}>
+  <div class="phone__screen" data-phone-screen>
+    {screenSrc && <img class="phone__media" src={screenSrc} alt="" />}
+    <slot />
+  </div>
+</div>
+
+<style>
+  .phone {
+    position: relative;
+    background: var(--ink);
+    box-shadow: var(--shadow-device);
+  }
+  .phone--mini {
+    width: 160px;
+    height: 330px;
+    border-radius: 31px;
+    padding: 7px;
+  }
+  .phone--chapter {
+    width: 280px;
+    height: 580px;
+    border-radius: 48px;
+    padding: 11px;
+  }
+  .phone__screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--dark-3);
+    overflow: hidden;
+  }
+  .phone--mini .phone__screen {
+    border-radius: 24px;
+  }
+  .phone--chapter .phone__screen {
+    border-radius: 38px;
+  }
+  .phone__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+title: Garage Radar
+tagline: A parking guide for the garage, like the docking lights at an airport gate.
+tier: featured
+order: 11
+status: [Planned]
+statusNote: Planned. The toolchain and a first test sketch are ready; the hardware build starts with a breadboard and parts from a starter kit I already own.
+kind: [Hardware]
+stack: [ESP32, HC-SR04 ultrasonic, Arduino C++]
+period: Nov 2026
+tile:
+  size: M
+  visual: radar-bars
+  theme: light
+  meta: ESP32
+problem: >-
+  Pulling into a tight garage, I can’t tell how much room is left in front of the bumper.
+insight: Airport gates already solved this with visual docking guidance systems. The garage version needs a distance sensor and a clear countdown.
+built:
+  - 'A build-and-upload toolchain and a dependency-free serial monitor.'
+  - 'Version 1 plan: ultrasonic distance sensor to bar display, breadboard only, no soldering.'
+how:
+  - { title: 'HC-SR04', sub: 'distance' }
+  - { title: 'ESP32', sub: 'smoothing · zones' }
+  - { title: 'Display', sub: 'bars → stop' }
+vision:
+  - 'A small unit on the garage wall that wakes up when the car pulls in and goes dark when it has stopped.'
+  - 'Airport-style guidance: “SLOW”, the distance left, and a closing bar that meets a green stop line at the right spot.'
+  - 'Version 1 on a breadboard (ESP32 + ultrasonic sensor + simple lights), then an RGB matrix display and a Qwiic sensor in a printed case.'
+preview:
+  visual: vdgs
+  caption: 'What the finished wall unit should look like as the car rolls in: a dot-matrix word, the distance left and a bar closing on the stop line.'
+next:
+  - 'Breadboard prototype: stable distance readings and the slow / stop / too-close bands.'
+  - 'Then the matrix display and a printed case.'
+---

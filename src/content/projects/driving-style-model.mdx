@@ -1,0 +1,25 @@
+---
+title: Driving Style Model
+tagline: Learns how I drive from dashcam and OBD data, then drives a simulated me from A to B.
+tier: featured
+order: 16
+status: [Exploring]
+statusNote: An idea I’m exploring; no data collected yet. The dashcam pipeline from Thud is the natural starting point.
+kind: [ML/Data]
+stack: [Dashcam video, OBD-II, Imitation learning, Driving simulator]
+tile:
+  size: M
+  visual: route
+  meta: ML research
+problem: >-
+  Everyone drives a little differently. Can a model trained on my own drives reproduce my habits: how I brake, merge and take corners?
+vision:
+  - 'Record ordinary drives: dashcam video plus OBD-II data (speed, throttle, braking) on one shared timeline.'
+  - 'Learn a compact “style profile”: how hard I brake, how much gap I leave, how I take corners and merges.'
+  - 'Drive a simulated me from A to B and compare it against my real drives on the same route.'
+preview:
+  visual: drive-sim
+  caption: 'The goal: my recorded route and the model’s route side by side, with matching braking, following gap and cornering. Illustration only; no model exists yet.'
+next:
+  - 'Log synchronized OBD and dashcam data on daily drives.'
+---

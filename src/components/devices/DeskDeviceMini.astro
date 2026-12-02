@@ -1,0 +1,90 @@
+---
+/**
+ * Hero-size round desk device (Ø220). Pass `src` for a real product shot
+ * (square, transparent background, device filling the frame).
+ */
+interface Props {
+  src?: string;
+  alt?: string;
+  label?: string;
+}
+const { src, alt = '', label = 'Writing' } = Astro.props;
+---
+
+<div class="mini-dev">
+  {
+    src ? (
+      <img src={src} alt={alt} width="220" height="220" />
+    ) : (
+      <>
+        <span class="mini-dev__ring" />
+        <span class="mini-dev__display">
+          <span class="mini-dev__state">
+            <span class="mini-dev__pulse" />
+            <span class="mini-dev__word">{label}</span>
+          </span>
+        </span>
+        <span class="mini-dev__sheen" />
+      </>
+    )
+  }
+</div>
+
+<style>
+  .mini-dev {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #e5e5ea 0%, #c7c7cc 45%, #8e8e93 100%);
+    box-shadow: var(--shadow-device), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  .mini-dev img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+  .mini-dev__ring {
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 22px solid #636366;
+  }
+  .mini-dev__display {
+    position: absolute;
+    inset: 27px;
+    border-radius: 50%;
+    background: #000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .mini-dev__state {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    display: grid;
+    place-items: center;
+  }
+  .mini-dev__pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid var(--state-blue);
+    box-shadow: 0 0 22px rgba(10, 132, 255, 0.45), inset 0 0 12px rgba(10, 132, 255, 0.25);
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+  .mini-dev__word {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .mini-dev__sheen {
+    position: absolute;
+    inset: 27px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 48%);
+    pointer-events: none;
+  }
+</style>

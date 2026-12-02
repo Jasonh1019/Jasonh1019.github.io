@@ -1,0 +1,32 @@
+---
+import { site } from '../../lib/site';
+// links without a URL are left out rather than shown as dead buttons
+const pills = [
+  { label: 'Résumé (PDF)', href: site.resume },
+  { label: 'GitHub', href: site.github },
+  { label: 'LinkedIn', href: site.linkedin },
+].filter((p) => p.href);
+---
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="contact__card" data-reveal="48">
+      <h2 class="contact__title">Let’s build something.</h2>
+      <p class="contact__line">{site.availability}</p>
+      <div class="contact__pills">
+        <a
+          class="btn btn--fill"
+          href={site.email ? `mailto:${site.email}` : '#contact'}
+          aria-disabled={site.email ? undefined : 'true'}>Email me</a
+        >
+        {
+          pills.map((p) => (
+            <a class="btn btn--ghost-dark" href={p.href}>
+              {p.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

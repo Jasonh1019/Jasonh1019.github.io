@@ -1,0 +1,51 @@
+---
+title: Sayso
+tagline: Voice typing for Mac and iPhone. Hold a key, talk, and clean text appears at the cursor.
+tier: flagship
+order: 2
+status: [In daily use, In development]
+statusNote: The Mac app is in daily use. The iPhone app (a voice-first Today board, Flow mode and the Sayso keyboard) runs on my phone; a Watch app for all-day recording is in testing.
+kind: [Software, iOS, ML/Data]
+stack: [Swift · AppKit · SwiftUI, iOS keyboard extension, watchOS, Speech-to-text APIs, Claude API]
+period: Oct 2026 – now
+links:
+  - { label: 'Code (private)', href: 'https://github.com/Jasonh1019' }
+chapter: { component: SaysoChapter, theme: light, navLabel: Sayso }
+cover:
+  src: /images/sayso/today.webp
+  alt: 'Sayso on iPhone: the Today board.'
+tile:
+  size: L
+  visual: sayso
+  theme: dark
+  meta: Mac + iPhone app
+  desc: My own replacement for a paid dictation app, scored against it on 600+ real samples.
+proof:
+  - { headline: 'All day, on my Mac.', detail: 'Sayso turns what I say into polished text at the cursor. I score it against a paid app on 609 real side-by-side samples.', rank: 20 }
+problem: >-
+  I write in Chinese mixed with English technical terms, and generic dictation gets both wrong. The good apps are subscriptions,
+  and none of them learn the words I actually use.
+insight: Most “bad writing” turned out to be the speech recognizer mishearing a new word, so learning vocabulary beats prompt-tuning.
+numbers:
+  - { value: '0.88 s', label: 'from releasing the key to text on screen' }
+  - { value: '609', label: 'paired samples in the benchmark' }
+  - { value: '73 → 82', label: 'formatting score after style learning' }
+built:
+  - 'A Dock app with a push-to-talk key. It records, transcribes with a choice of providers, lightly polishes the text and pastes it at the cursor. Polishing one dictation costs about $0.0001.'
+  - 'A personal dictionary, a tone for each app (formal, casual, technical), rewrite-the-selection, and a prompt mode for talking to AI tools.'
+  - 'A benchmark harness: an AI judge scores my output against the paid app on meaning and formatting. Each weekly round of auto-learning only ships if the scores don’t drop.'
+  - 'An iPhone keyboard extension. The keyboard can’t use the mic, so the main app keeps the mic open but muted in the background. Recording starts 55–100 ms after you press, with no orange dot while idle.'
+  - 'An all-day review: Watch recordings are transcribed with speaker labels and voiceprints, and song lyrics or TV audio are filtered out before each day is summarized.'
+how:
+  - { title: 'Hold key / tap', sub: 'Mac hotkey · iPhone keyboard · Watch' }
+  - { title: 'Transcribe', sub: 'dictionary hints' }
+  - { title: 'Polish', sub: 'tone · style guide · examples' }
+  - { title: 'Paste + learn', sub: 'watch edits, propose words' }
+decisions:
+  - { title: 'Measure, don’t vibe', body: 'Every prompt or learning change goes through the same paired test, and a change that costs meaning is rolled back automatically.' }
+  - { title: 'Shared core', body: 'The transcribe-and-polish code lives in one Shared/ folder used by the Mac app, the iPhone app and the Watch.' }
+  - { title: 'Bring your own key', body: 'Each user brings their own API keys, stored in the Keychain. No server of mine sits in the middle.' }
+next:
+  - 'Merge Sayso, the all-day review and my pocket voice-notes device into one iPhone-first app.'
+  - 'A setup wizard and notarization so friends can install it.'
+---

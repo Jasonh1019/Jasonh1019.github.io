@@ -1,0 +1,18 @@
+---
+interface Props {
+  title?: string;
+  sub?: string;
+}
+const {
+  title = 'Two projects, up close.',
+  sub = 'One started as a light on my keyboard and became hardware. The other turns a held key and your voice into finished text.',
+} = Astro.props;
+---
+
+<section class="intro" id="work">
+  <div class="wrap intro__text">
+    <h2 class="intro__title" data-reveal="48">{title}</h2>
+    <p class="intro__sub" data-reveal="48">{sub}</p>
+  </div>
+  <div class="intro__bridge" aria-hidden="true"></div>
+</section>

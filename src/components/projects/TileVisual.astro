@@ -1,0 +1,282 @@
+---
+import DeskDeviceMini from '../devices/DeskDeviceMini.astro';
+import Phone from '../devices/Phone.astro';
+/**
+ * Small decorative visuals for bento tiles and project covers (CSS/SVG, aria-hidden).
+ * Add a new case here when a new project needs one.
+ */
+interface Props {
+  visual: string;
+  large?: boolean;
+}
+const { visual, large = false } = Astro.props;
+const wave = [0.35, 0.7, 0.5, 0.95, 0.6, 0.8, 0.4, 0.65];
+const audio = [
+  0.18, 0.22, 0.15, 0.2, 0.25, 0.17, 0.2, 0.16, 0.23, 0.19, 0.3, 0.95, 0.55, 0.28, 0.2, 0.17, 0.22, 0.18, 0.15, 0.21,
+  0.19, 0.16, 0.2, 0.18,
+];
+const speed = [0.3, 0.45, 0.38, 0.6, 0.52, 0.7, 0.58, 0.82, 0.66, 0.9, 0.74, 0.62];
+---
+
+<div class:list={['tv', `tv--${visual}`, { 'tv--large': large }]} aria-hidden="true">
+  {
+    visual === 'buddy' && (
+      <div class="tv-buddy">
+        <DeskDeviceMini />
+      </div>
+    )
+  }
+  {
+    visual === 'saywhere-l' && (
+      <div class="tv-swl">
+        <Phone size="mini">
+          <div class="hero__screen">
+            <p class="t-micro" style="color: var(--state-amber)">On the highway</p>
+            <p class="hero__sentence">I’m on Interstate 580 East, in Oakland.</p>
+            <p class="hero__fresh">● Updated 2s ago</p>
+          </div>
+        </Phone>
+        <ul class="tv-swl__modes">
+          <li><span class="num">2 mph</span> On foot <em>full address + landmark</em></li>
+          <li><span class="num">25 mph</span> Streets <em>street and block</em></li>
+          <li class="on"><span class="num">65 mph</span> Highway <em>road and direction</em></li>
+        </ul>
+      </div>
+    )
+  }
+  {
+    visual === 'saywhere' && (
+      <div class="tv-saywhere">
+        <Phone size="mini">
+          <div class="hero__screen">
+            <p class="t-micro" style="color: var(--state-amber)">On the highway</p>
+            <p class="hero__sentence">I’m on Interstate 580 East, in Oakland.</p>
+            <p class="hero__fresh">● Updated 2s ago</p>
+          </div>
+        </Phone>
+      </div>
+    )
+  }
+  {
+    visual === 'sayso' && (
+      <div class="tv-sayso">
+        <div class="tv-sayso__key">
+          <span class="tv-sayso__kbd">right ⌥</span> hold to talk
+        </div>
+        <div class="tv-wave tv-wave--blue">
+          {wave.concat(wave).map((h, i) => (
+            <span style={`--h:${h};--d:${(i % 8) * 0.12}s`} />
+          ))}
+        </div>
+        <p class="tv-sayso__raw">so um can we like move the sync to thursday i guess</p>
+        <p class="tv-sayso__out">
+          Can we move the sync to Thursday?<span class="tv-caret" />
+        </p>
+        <p class="tv-sayso__stat">
+          <span class="num">0.88 s</span> release to text
+        </p>
+      </div>
+    )
+  }
+  {
+    visual === 'menu-rows' && (
+      <ul class="tv-menu">
+        <li>
+          <span>Chicken Tikka Masala</span>
+          <span class="tv-menu__dots" />
+          <span lang="zh">印度香料咖喱鸡</span>
+        </li>
+        <li>
+          <span>Tofu Pad Thai</span>
+          <span class="tv-menu__dots" />
+          <span lang="zh">豆腐泰式炒河粉</span>
+        </li>
+        <li>
+          <span>Clam Chowder</span>
+          <span class="tv-menu__dots" />
+          <span lang="zh">蛤蜊奶油浓汤</span>
+        </li>
+      </ul>
+    )
+  }
+  {
+    visual === 'radar-bars' && (
+      <div class="tv-radar">
+        {[40, 58, 76, 94].map((w, i) => (
+          <span style={`width:${w}%;animation-delay:${i * 0.2}s`} />
+        ))}
+      </div>
+    )
+  }
+  {
+    visual === 'knob-ticks' && (
+      <div class="tv-knob">
+        <svg class="tv-knob__ticks" viewBox="0 0 120 120">
+          {Array.from({ length: 48 }, (_, i) => (
+            <line
+              x1="60"
+              y1="4"
+              x2="60"
+              y2={i % 4 === 0 ? 14 : 10}
+              transform={`rotate(${i * 7.5} 60 60)`}
+              stroke="#AEAEB2"
+              stroke-width={i % 4 === 0 ? 2 : 1.2}
+              stroke-linecap="round"
+            />
+          ))}
+        </svg>
+        <span class="tv-knob__disc">
+          <span class="tv-knob__dot" />
+        </span>
+      </div>
+    )
+  }
+  {
+    visual === 'print-sheet' && (
+      <div class="tv-sheet">
+        <span class="tv-sheet__slot tv-sheet__slot--a">4×6 in</span>
+        <span class="tv-sheet__slot tv-sheet__slot--b">3.5×5</span>
+      </div>
+    )
+  }
+  {
+    visual === 'waveform' && (
+      <div class="tv-wave tv-wave--dark">
+        {wave.map((h, i) => (
+          <span style={`--h:${h};--d:${i * 0.14}s`} />
+        ))}
+      </div>
+    )
+  }
+  {
+    visual === 'route' && (
+      <svg class="tv-route" viewBox="0 0 240 120" fill="none">
+        <path d="M20 96 C 70 96, 70 30, 120 40 S 180 92, 220 24" stroke="#D2D2D7" stroke-width="3" stroke-linecap="round" />
+        <path
+          class="tv-route__march"
+          d="M20 96 C 70 96, 70 30, 120 40 S 180 92, 220 24"
+          stroke="#0071E3"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-dasharray="6 6"
+        />
+        <circle cx="20" cy="96" r="7" fill="#1D1D1F" />
+        <circle cx="220" cy="24" r="7" fill="#0A84FF" />
+      </svg>
+    )
+  }
+  {
+    visual === 'flash-chip' && (
+      <div class="tv-chip">
+        <div class="tv-chip__body">
+          <span class="tv-chip__pins tv-chip__pins--l">
+            {[0, 1, 2, 3].map(() => (
+              <i />
+            ))}
+          </span>
+          <span class="tv-chip__die">
+            <span class="tv-chip__dot" />
+            ZB25VQ128
+          </span>
+          <span class="tv-chip__pins tv-chip__pins--r">
+            {[0, 1, 2, 3].map(() => (
+              <i />
+            ))}
+          </span>
+        </div>
+        <div class="tv-hex">
+          <span>0x000000  53 4E 39 33 35 31 30 41</span>
+          <span>JEDEC     <b>5E 40 18</b>  16 MiB</span>
+          <span>SHA-256   e1ea7e65… <b class="g">match</b></span>
+        </div>
+      </div>
+    )
+  }
+  {
+    visual === 'dashcam-spike' && (
+      <div class="tv-spike">
+        <div class="tv-spike__bars">
+          {audio.map((h, i) => (
+            <span class:list={{ hit: i === 11 || i === 12 }} style={`--h:${h}`} />
+          ))}
+        </div>
+        <div class="tv-spike__axis">
+          <span>0:00</span>
+          <span class="tv-spike__tag">0:47 · thud</span>
+          <span>3:00</span>
+        </div>
+      </div>
+    )
+  }
+  {
+    visual === 'ble-link' && (
+      <div class="tv-ble">
+        <span class="tv-ble__phone" />
+        <span class="tv-ble__link">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <i style={`animation-delay:${i * 0.18}s`} />
+          ))}
+        </span>
+        <span class="tv-ble__watch" />
+      </div>
+    )
+  }
+  {
+    visual === 'drive-health' && (
+      <div class="tv-drive">
+        <div class="tv-drive__row">
+          <span>Ti7100</span>
+          <span class="num">40 Gb/s</span>
+        </div>
+        <span class="tv-drive__bar">
+          <i style="width:62%" />
+        </span>
+        <div class="tv-drive__row tv-drive__row--small">
+          <span>
+            <b class="g">●</b> Health 100%
+          </span>
+          <span>SHA-256 ok</span>
+        </div>
+      </div>
+    )
+  }
+  {
+    visual === 'net-speed' && (
+      <div class="tv-net">
+        <div class="tv-net__bars">
+          {speed.map((h, i) => (
+            <span style={`--h:${h};animation-delay:${i * 0.1}s`} />
+          ))}
+        </div>
+        <span class="tv-net__label num">↓ 412 Mb/s</span>
+      </div>
+    )
+  }
+  {
+    visual === 'muse' && (
+      <div class="tv-muse">
+        <span class="tv-muse__screen">
+          <span class="tv-muse__text">Rain after 3 pm — take an umbrella.</span>
+          <span class="tv-muse__wave">
+            {[0.4, 0.9, 0.6, 1, 0.5, 0.8].map((h, i) => (
+              <i style={`--h:${h};animation-delay:${i * 0.14}s`} />
+            ))}
+          </span>
+        </span>
+      </div>
+    )
+  }
+  {
+    visual === 'crossing' && (
+      <div class="tv-cross">
+        <div class="tv-cross__lights">
+          <span />
+          <span />
+        </div>
+        <span class="tv-cross__text">
+          Next train <b class="num">4 min</b>
+        </span>
+      </div>
+    )
+  }
+</div>

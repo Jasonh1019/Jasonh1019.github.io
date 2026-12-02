@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pill from '../../components/Pill.astro';
+import TileVisual from '../../components/projects/TileVisual.astro';
+import { allProjects, innerNav } from '../../lib/projects';
+import { FILTERS, site } from '../../lib/site';
+
+const list = await allProjects();
+const cards = list.filter((p) => p.data.tier !== 'archive');
+const rest = list.filter((p) => p.data.tier === 'archive');
+// card covers are small: the large bento visuals swap for their compact versions here
+const compact: Record<string, string> = { 'saywhere-l': 'saywhere' };
+const coverFor = (id: string, visual?: string) =>
+  (visual && (compact[visual] ?? visual)) ?? ({ 'claude-buddy': 'buddy', 'say-where': 'saywhere' } as Record<string, string>)[id] ?? 'waveform';
+---
+
+<Base title={`Projects · ${site.name}`} navLinks={innerNav}>
+  <section class="section plist">
+    <div class="wrap">
+      <h1 class="plist__title">Projects</h1>
+      <p class="plist__sub">Everything I’ve built since July 2026: software, hardware and the occasional experiment.</p>
+
+      <div class="filter" data-filter-bar role="group" aria-label="Filter projects">
+        {
+          FILTERS.map((f, i) => (
+            <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {f}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="pcards" data-filter-group>
+        {
+          cards.map((p) => (
+            <a class="pcard" href={`/projects/${p.id}/`} data-kinds={p.data.kind.join('|')}>
+              {p.data.cover ? (
+                <div class="pcard__cover pcard__cover--photo">
+                  <img src={p.data.cover.src} alt="" loading="lazy" />
+                </div>
+              ) : (
+                <div class:list={['pcard__cover', { 'pcard__cover--dark': p.data.tile?.theme === 'dark' }]}>
+                  <TileVisual visual={coverFor(p.id, p.data.tile?.visual)} large />
+                </div>
+              )}
+              <div class="pcard__body">
+                <div class="pills">
+                  {p.data.status.map((s) => (
+                    <Pill status={s} />
+                  ))}
+                </div>
+                <h2 class="pcard__title">{p.data.title}</h2>
+                <p class="pcard__tagline">{p.data.tagline}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="prest" data-filter-group>
+        <h2 class="prest__title">Everything else</h2>
+        <ul class="prest__list">
+          {
+            rest.map((p) => (
+              <li data-kinds={p.data.kind.join('|')}>
+                <a href={`/projects/${p.id}/`} class="prest__row">
+                  <span class="prest__name">{p.data.title}</span>
+                  <span class="prest__line">{p.data.tagline}</span>
+                  <span class="prest__status">
+                    <Pill status={p.data.status[0]} />
+                  </span>
+                  <span class="prest__go" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

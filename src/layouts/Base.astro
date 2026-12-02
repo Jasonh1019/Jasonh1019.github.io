@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/chapters.css';
+import '../styles/home.css';
+import '../styles/projects.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  navLinks: { label: string; href: string }[];
+}
+const {
+  title = `${site.name} · Software and hardware I build and use`,
+  description = `${site.name} studies ${site.major} at ${site.school} and builds small software and hardware tools for everyday problems.`,
+  navLinks,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f5f7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <!-- Motion is opt-in from JS: no JS or reduced motion → static storyboards. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('motion-on');
+          // if the motion bundle never runs, fall back to the static layout
+          window.__motionTimer = setTimeout(function () {
+            if (!d.hasAttribute('data-motion-ready')) d.classList.remove('motion-on');
+          }, 5000);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav links={navLinks} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

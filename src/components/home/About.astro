@@ -1,0 +1,29 @@
+---
+import { site } from '../../lib/site';
+const text = `I study how people think — ${site.major.toLowerCase()} at ${site.school} — and I build small tools for the moments that annoy me. Most of them I still use every day.`;
+const words = text.split(' ');
+---
+
+<section class="section about" id="about">
+  <div class="wrap">
+    <p class="about__para" data-words>
+      {
+        words.map((w) => (
+          <>
+            <span class="w">{w}</span>{' '}
+          </>
+        ))
+      }
+    </p>
+    <dl class="about__facts">
+      {
+        site.facts.map((f) => (
+          <div class="about__fact">
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

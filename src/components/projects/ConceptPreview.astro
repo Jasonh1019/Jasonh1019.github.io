@@ -1,0 +1,444 @@
+---
+/**
+ * Concept previews: how a project should look when it's finished. These are
+ * mock-ups (CSS only, aria-hidden) and the page labels them "Concept" — they
+ * never show results that don't exist yet.
+ */
+interface Props {
+  visual: string;
+}
+const { visual } = Astro.props;
+---
+
+<div class:list={['cp', `cp--${visual}`]} aria-hidden="true">
+  {
+    visual === 'vdgs' && (
+      <div class="vdgs">
+        <div class="vdgs__unit">
+          <p class="vdgs__word">SLOW</p>
+          <div class="vdgs__row">
+            <span class="vdgs__dist num">1.2 m</span>
+            <span class="vdgs__bar">
+              <i />
+            </span>
+          </div>
+          <div class="vdgs__chev">
+            <span class="tri tri--r" />
+            <span class="tri tri--r" />
+            <span class="vdgs__stop" />
+            <span class="tri tri--l" />
+            <span class="tri tri--l" />
+          </div>
+        </div>
+        <p class="cp__note">Wall-mounted, facing the driver · ultrasonic sensor below</p>
+      </div>
+    )
+  }
+  {
+    visual === 'knob' && (
+      <div class="knob">
+        <div class="knob__ring">
+          {Array.from({ length: 30 }, (_, i) => (
+            <span class:list={['knob__tick', { on: i < 18 }]} style={`transform: rotate(${i * 12 - 150}deg) translateY(-112px)`} />
+          ))}
+          <div class="knob__puck">
+            <span class="knob__dot" />
+          </div>
+        </div>
+        <div class="knob__text">
+          <p class="knob__name">Floor lamp</p>
+          <p class="knob__val num">60%</p>
+          <p class="cp__note">Turn to dim · press to switch lamps · a click you can feel at every step</p>
+        </div>
+      </div>
+    )
+  }
+  {
+    visual === 'drive-sim' && (
+      <div class="drive">
+        <svg class="drive__map" viewBox="0 0 320 200" fill="none">
+          <path d="M20 170 C 80 170, 90 60, 160 70 S 250 160, 300 30" stroke="#3A3A3C" stroke-width="16" stroke-linecap="round" />
+          <path d="M20 170 C 80 170, 90 60, 160 70 S 250 160, 300 30" stroke="#64D2FF" stroke-width="3" stroke-linecap="round" />
+          <path class="drive__model" d="M20 174 C 82 174, 94 64, 162 74 S 252 164, 300 34" stroke="#FF9F0A" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" />
+          <circle cx="20" cy="170" r="7" fill="#F5F5F7" />
+          <circle cx="300" cy="30" r="7" fill="#0A84FF" />
+        </svg>
+        <div class="drive__legend">
+          <p><i class="drive__swatch drive__swatch--me" /> Me (recorded)</p>
+          <p><i class="drive__swatch drive__swatch--model" /> Model driving as me</p>
+          {['Braking', 'Following gap', 'Cornering'].map((k) => (
+            <div class="drive__metric">
+              <span>{k}</span>
+              <span class="drive__bars">
+                <i class="me" />
+                <i class="model" />
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+  {
+    visual === 'watch-alert' && (
+      <div class="watch">
+        <div class="watch__case">
+          <div class="watch__screen">
+            <p class="watch__app">Pocket Check</p>
+            <p class="watch__title">Your iPhone is behind you</p>
+            <p class="watch__sub">Lost contact 40 s ago</p>
+            <span class="watch__btn watch__btn--primary">Got it</span>
+            <span class="watch__btn">I meant to leave it</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+  {
+    visual === 'muse-watch' && (
+      <div class="muse">
+        <div class="muse__bezel">
+          <div class="muse__screen">
+            <p class="muse__q">“Do I need an umbrella tomorrow?”</p>
+            <p class="muse__a">Rain after 3 pm — take one with you.</p>
+            <div class="muse__wave">
+              {[0.4, 0.8, 0.55, 1, 0.7, 0.45, 0.9, 0.5].map((h, i) => (
+                <span style={`--h:${h};animation-delay:${i * 0.12}s`} />
+              ))}
+            </div>
+            <p class="muse__meta">Speaking · starts in 1.6 s</p>
+          </div>
+        </div>
+        <p class="cp__note">Hold to ask · the answer stays on screen and is read aloud</p>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .cp {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    color: var(--on-dark);
+  }
+  .cp__note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--on-dark-2);
+    text-align: center;
+  }
+
+  /* garage docking display */
+  .vdgs__unit {
+    width: min(460px, 82vw);
+    padding: 26px 30px;
+    border-radius: 18px;
+    background: #000;
+    box-shadow: inset 0 0 0 1px #2c2c2e, 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .vdgs__unit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0 1px, transparent 1px 4px);
+    pointer-events: none;
+  }
+  .vdgs__word {
+    font-family: var(--mono);
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-align: center;
+    color: var(--state-amber);
+    text-shadow: 0 0 18px rgba(255, 159, 10, 0.55);
+  }
+  .vdgs__row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 6px;
+  }
+  .vdgs__dist {
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--state-amber);
+  }
+  .vdgs__bar {
+    flex: 1;
+    height: 12px;
+    background: #1c1c1e;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .vdgs__bar i {
+    display: block;
+    height: 100%;
+    width: 36%;
+    background: var(--state-amber);
+    animation: vdgs-close 3s ease-in-out infinite;
+  }
+  @keyframes vdgs-close {
+    0% {
+      width: 90%;
+    }
+    100% {
+      width: 12%;
+    }
+  }
+  .vdgs__chev {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+    font-size: 20px;
+    color: var(--state-amber);
+  }
+  .tri {
+    width: 0;
+    height: 0;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+  }
+  .tri--r {
+    border-left: 14px solid var(--state-amber);
+  }
+  .tri--l {
+    border-right: 14px solid var(--state-amber);
+  }
+  .vdgs__stop {
+    width: 6px;
+    height: 26px;
+    background: var(--state-green);
+    box-shadow: 0 0 10px rgba(48, 209, 88, 0.7);
+  }
+
+  /* haptic knob */
+  .knob {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .knob__ring {
+    position: relative;
+    width: 260px;
+    height: 260px;
+  }
+  .knob__tick {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: 14px;
+    margin: -7px 0 0 -2px;
+    border-radius: 2px;
+    background: #3a3a3c;
+  }
+  .knob__tick.on {
+    background: var(--state-amber);
+    box-shadow: 0 0 8px rgba(255, 159, 10, 0.6);
+  }
+  .knob__puck {
+    position: absolute;
+    inset: 46px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f5f5f7, #c7c7cc);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 2px 0 #fff;
+  }
+  .knob__dot {
+    position: absolute;
+    left: 50%;
+    top: 16px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--state-amber);
+    transform-origin: 5px 68px;
+    transform: rotate(66deg);
+  }
+  .knob__name {
+    font-size: 17px;
+    color: var(--on-dark-2);
+  }
+  .knob__val {
+    font-size: 72px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .knob__text .cp__note {
+    text-align: left;
+    max-width: 220px;
+  }
+
+  /* driving model */
+  .drive {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .drive__map {
+    width: min(360px, 80vw);
+    height: auto;
+  }
+  .drive__model {
+    animation: march 1.4s linear infinite;
+  }
+  .drive__legend p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--on-dark-2);
+    margin-bottom: 6px;
+  }
+  .drive__swatch {
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+  }
+  .drive__swatch--me {
+    background: var(--state-cyan);
+  }
+  .drive__swatch--model {
+    background: var(--state-amber);
+  }
+  .drive__metric {
+    display: grid;
+    grid-template-columns: 110px 140px;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--on-dark-2);
+  }
+  .drive__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .drive__bars i {
+    display: block;
+    height: 5px;
+    border-radius: 3px;
+  }
+  .drive__bars .me {
+    width: 78%;
+    background: var(--state-cyan);
+  }
+  .drive__bars .model {
+    width: 74%;
+    background: var(--state-amber);
+  }
+
+  /* Pocket Check watch alert */
+  .watch__case {
+    width: 220px;
+    height: 264px;
+    padding: 14px;
+    border-radius: 58px;
+    background: linear-gradient(145deg, #3a3a3c, #1c1c1e);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+  }
+  .watch__screen {
+    height: 100%;
+    border-radius: 44px;
+    background: #000;
+    padding: 24px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .watch__app {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--state-amber);
+  }
+  .watch__title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .watch__sub {
+    font-size: 12px;
+    color: var(--on-dark-2);
+    margin-bottom: auto;
+  }
+  .watch__btn {
+    display: block;
+    text-align: center;
+    padding: 7px 0;
+    border-radius: 999px;
+    background: #2c2c2e;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .watch__btn--primary {
+    background: var(--state-amber);
+    color: #000;
+  }
+
+  /* Muse StopWatch */
+  .muse {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .muse__bezel {
+    width: 270px;
+    height: 270px;
+    padding: 16px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #636366, #2c2c2e);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+  }
+  .muse__screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 34px;
+    text-align: center;
+  }
+  .muse__q {
+    font-size: 13px;
+    color: var(--on-dark-2);
+  }
+  .muse__a {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .muse__wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 22px;
+  }
+  .muse__wave span {
+    width: 3px;
+    height: calc(var(--h) * 100%);
+    border-radius: 2px;
+    background: var(--state-blue);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  .muse__meta {
+    font-size: 11px;
+    color: var(--on-dark-3);
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+title: Pocket Check
+tagline: Your Apple Watch taps you when you walk away from your iPhone.
+tier: featured
+order: 7
+status: [In development]
+statusNote: Steps 0–2 of 4 are done and installed on my iPhone and Watch. The background-wake approach passed its make-or-break test.
+kind: [iOS]
+stack: [Swift · SwiftUI, CoreBluetooth, watchOS background modes, CoreLocation]
+period: Nov 2026
+tile:
+  size: M
+  visual: ble-link
+  meta: iPhone + Watch
+problem: >-
+  Third-party apps don’t get told when your Watch loses its connection to your iPhone, so no app can warn you that you left your phone behind.
+insight: Build the connection yourself. When an app-owned Bluetooth link drops, watchOS wakes the Watch app in the background.
+numbers:
+  - { value: '0.5 s', label: 'from disconnect to scheduled alert in testing' }
+  - { value: '~5', label: 'background wakes per day that watchOS allows' }
+built:
+  - 'The iPhone acts as a Bluetooth peripheral and the Watch subscribes to it. When the link drops, the Watch is woken and alerts.'
+  - 'Safe places and charging that delay alerts instead of muting them. A phone left charging at a café is exactly the case it should catch.'
+  - 'Adjustable sensitivity, pausing and a disconnect history.'
+how:
+  - { title: 'iPhone app', sub: 'BLE peripheral' }
+  - { title: 'Watch app', sub: 'BLE central' }
+  - { title: 'Link drops', sub: 'watchOS wakes the app' }
+  - { title: 'Alert', sub: 'until confirmed' }
+decisions:
+  - { title: 'Prove the risky part first', body: 'Step 0 was a test app that only checked whether watchOS would wake a backgrounded app on disconnect. Everything else waited for that answer.' }
+preview:
+  visual: watch-alert
+  caption: 'The alert the finished app is built around: a tap on the wrist the moment the phone falls out of range, with one button for “I meant to leave it”.'
+next:
+  - 'Remember where the phone was left.'
+  - 'A watch-face complication.'
+---

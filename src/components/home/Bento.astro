@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tile from './Tile.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+const { projects } = Astro.props;
+---
+
+<section class="section bento-section" id="more">
+  <div class="wrap">
+    <div class="bento-head">
+      <h2 class="t-section">More I’ve built.</h2>
+      <p class="bento-head__aside">Bigger tile, bigger deal.</p>
+    </div>
+    <div class="bento" data-bento>
+      {projects.map((p) => <Tile project={p} />)}
+    </div>
+    <p class="bento-all"><a href="/projects/">All projects ›</a></p>
+  </div>
+</section>

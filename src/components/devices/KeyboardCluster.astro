@@ -1,0 +1,96 @@
+---
+/**
+ * The left edge of a laptop keyboard (prompt §4.4).
+ * 472 × 208 px. The Caps Lock LED centre sits at (16, 88) inside the cluster,
+ * which is (−220, −16) from the cluster centre — the chapter dives into it.
+ * Pass `src` to replace the CSS drawing with a photo of the same size and framing.
+ */
+interface Props {
+  src?: string;
+  alt?: string;
+}
+const { src, alt = '' } = Astro.props;
+type K = string | { label: string; w: number; caps?: boolean };
+const rows: K[][] = [
+  [{ label: 'tab', w: 96 }, 'Q', 'W', 'E', 'R', 'T'],
+  [{ label: 'caps lock', w: 112, caps: true }, 'A', 'S', 'D', 'F', 'G'],
+  [{ label: 'shift', w: 140 }, 'Z', 'X', 'C', 'V'],
+];
+---
+
+<div class="kb" aria-hidden="true">
+  {
+    src ? (
+      <img class="kb__img" src={src} alt={alt} width="472" height="208" />
+    ) : (
+      rows.map((row) => (
+        <div class="kb__row">
+          {row.map((k) =>
+            typeof k === 'string' ? (
+              <span class="key">
+                <span class="key__l">{k}</span>
+              </span>
+            ) : (
+              <span class:list={['key', { 'key--caps': k.caps }]} style={`width:${k.w}px`}>
+                {k.caps && <span class="led" />}
+                <span class="key__l">{k.label}</span>
+              </span>
+            ),
+          )}
+        </div>
+      ))
+    )
+  }
+  {src && <span class="led led--overlay" />}
+</div>
+
+<style>
+  .kb {
+    position: relative;
+    width: 472px;
+    height: 208px;
+  }
+  .kb__row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .key {
+    position: relative;
+    flex: none;
+    width: 64px;
+    height: 64px;
+    background: var(--dark-2);
+    border: 1px solid #2c2c2e;
+    border-radius: var(--r-key);
+  }
+  .key__l {
+    position: absolute;
+    left: 9px;
+    bottom: 7px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--on-dark-3);
+    letter-spacing: 0.01em;
+  }
+  .led {
+    position: absolute;
+    left: 11px; /* 12px from the key's outer edge, inside its 1px border */
+    top: 11px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--state-green);
+    box-shadow: 0 0 12px 4px rgba(48, 209, 88, 0.6);
+    animation: breathe 1s ease-in-out infinite;
+  }
+  .led--overlay {
+    left: 12px;
+    top: 84px;
+  }
+  .kb__img {
+    width: 472px;
+    height: 208px;
+    object-fit: cover;
+  }
+</style>

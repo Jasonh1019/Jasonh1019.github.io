@@ -1,0 +1,16 @@
+---
+title: Clean Mode
+tagline: Turns off a MacBook’s keyboard and trackpad while you wipe them, then turns them back on.
+tier: archive
+order: 21
+status: [Shipped]
+statusNote: Finished and packaged for friends, with a one-click fix for macOS permission quirks.
+kind: [Software]
+stack: [Swift, CGEventTap, Accessibility (TCC)]
+period: Aug 2026
+problem: >-
+  Wiping a laptop keyboard types garbage and clicks random things.
+built:
+  - 'An event tap that swallows input. Holding Esc for two seconds is the way out.'
+  - 'A distribution kit that fixes App Translocation and stale Accessibility grants, the top two support issues when sharing unsigned Mac apps.'
+---

@@ -1,0 +1,9 @@
+---
+import { pillTone } from '../lib/site';
+interface Props {
+  status: string;
+}
+const { status } = Astro.props;
+---
+
+<span class={`pill pill--${pillTone(status)}`}>{status}</span>

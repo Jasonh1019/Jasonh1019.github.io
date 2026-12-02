@@ -1,0 +1,192 @@
+---
+/**
+ * The exploded-view rig for Claude Buddy (prompt §4.4): five stacked layers in a
+ * 340 px square. Each layer accepts a real image later — one transparent top-down
+ * render per layer, same scale and centre — via the `images` prop. The animation
+ * only ever moves the layer elements, so swapping art never touches the timeline.
+ */
+interface Props {
+  images?: Partial<Record<'housing' | 'board' | 'ring' | 'display' | 'glass', string>>;
+  /** Show the small status UI on the display (the chapter fades it out on the dive). */
+  ui?: boolean;
+  static?: 'flat' | 'exploded';
+}
+const { images = {}, ui = true, static: staticPose } = Astro.props;
+---
+
+<div class:list={['rig', staticPose && `rig--${staticPose}`]} data-rig>
+  <div class="layer layer--housing" data-layer="housing">
+    {images.housing ? <img src={images.housing} alt="" /> : <span class="housing" />}
+  </div>
+  <div class="layer layer--board" data-layer="board">
+    {
+      images.board ? (
+        <img src={images.board} alt="" />
+      ) : (
+        <span class="board">
+          <span class="chip">ESP32-S3</span>
+        </span>
+      )
+    }
+  </div>
+  <div class="layer layer--ring" data-layer="ring">
+    {images.ring ? <img src={images.ring} alt="" /> : <span class="ring" />}
+  </div>
+  <div class="layer layer--display" data-layer="display">
+    {
+      images.display ? (
+        <img src={images.display} alt="" />
+      ) : (
+        <span class="display">
+          {ui && (
+            <span class="display__ui" data-small-ui>
+              <span class="display__ring" />
+              <span class="display__word">Writing</span>
+            </span>
+          )}
+        </span>
+      )
+    }
+  </div>
+  <div class="layer layer--glass" data-layer="glass">
+    {images.glass ? <img src={images.glass} alt="" /> : <span class="glass" />}
+  </div>
+</div>
+
+<style>
+  .rig {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    transform-style: preserve-3d;
+  }
+  .layer {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+  }
+  .layer img {
+    width: 100%;
+    height: 100%;
+  }
+  .layer--housing {
+    width: 320px;
+    height: 320px;
+    margin: -160px 0 0 -160px;
+  }
+  .layer--board {
+    width: 280px;
+    height: 280px;
+    margin: -140px 0 0 -140px;
+    transform: translateZ(2px);
+  }
+  .layer--ring {
+    width: 320px;
+    height: 320px;
+    margin: -160px 0 0 -160px;
+    transform: translateZ(4px);
+  }
+  .layer--display {
+    width: 248px;
+    height: 248px;
+    margin: -124px 0 0 -124px;
+    transform: translateZ(6px);
+  }
+  .layer--glass {
+    width: 248px;
+    height: 248px;
+    margin: -124px 0 0 -124px;
+    transform: translateZ(8px);
+  }
+  .housing,
+  .board,
+  .ring,
+  .display,
+  .glass {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .housing {
+    background: linear-gradient(145deg, #e5e5ea 0%, #c7c7cc 45%, #8e8e93 100%);
+    box-shadow: var(--shadow-device), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -10px 24px rgba(0, 0, 0, 0.18);
+  }
+  .board {
+    background-color: #14532d;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 14px 14px;
+    background-position: center;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.05);
+    display: grid;
+    place-items: center;
+  }
+  .chip {
+    width: 76px;
+    height: 76px;
+    border-radius: 6px;
+    background: #111;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 14px rgba(0, 0, 0, 0.4);
+    color: #c7c7cc;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    letter-spacing: 0.02em;
+  }
+  .ring {
+    border: 36px solid #636366;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.25);
+  }
+  .display {
+    background: #000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .display__ui {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: grid;
+    place-items: center;
+  }
+  .display__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 4px solid var(--state-blue);
+    box-shadow: 0 0 30px rgba(10, 132, 255, 0.45), inset 0 0 15px rgba(10, 132, 255, 0.25);
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+  .display__word {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 50%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  }
+
+  /* static poses for the reduced-motion storyboard */
+  .rig--exploded {
+    transform: translateY(110px) rotateX(58deg);
+  }
+  .rig--exploded .layer--board {
+    transform: translateZ(70px);
+  }
+  .rig--exploded .layer--ring {
+    transform: translateZ(140px);
+  }
+  .rig--exploded .layer--display {
+    transform: translateZ(210px);
+  }
+  .rig--exploded .layer--glass {
+    transform: translateZ(280px);
+  }
+</style>

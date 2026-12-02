@@ -1,0 +1,70 @@
+---
+// Dev-only: tune the 3D desk hub and export still renders (see tools/render_sink.py).
+// In production no page is generated here.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { page: 'hub' } }] : [];
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Hub lab</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #000;
+      }
+      body.light {
+        background: #f5f5f7;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      import { HubScene } from '../../scripts/hub/scene';
+      import { createHubState } from '../../scripts/hub/state';
+      const q = new URLSearchParams(location.search);
+      if (q.get('bg') === 'light') document.body.classList.add('light');
+      const canvas = document.getElementById('c') as HTMLCanvasElement;
+      const hub = new HubScene(canvas, createHubState(), { dpr: Number(q.get('dpr') || 2) });
+      const size = () => hub.setSize(innerWidth, innerHeight);
+      size();
+      addEventListener('resize', size);
+      const num = (k: string, d: number) => (q.has(k) ? Number(q.get(k)) : d);
+      hub.set({
+        yaw: num('yaw', 28),
+        pitch: num('pitch', 16),
+        logd: Math.log(num('dist', 520)),
+        tx: num('tx', 36),
+        ty: num('ty', 4),
+        tz: num('tz', 62),
+        cy: num('cy', 0.5),
+        explode: num('explode', 0),
+        dialClock: num('dial', 1),
+        app: num('app', 0),
+        glow: num('glow', 1),
+        visible: 1,
+      });
+      (window as any).hub = hub;
+      hub.ready.then(() => {
+        const loop = () => {
+          hub.frame();
+          requestAnimationFrame(loop);
+        };
+        loop();
+        document.title = 'Hub lab · ready';
+      });
+    </script>
+  </body>
+</html>

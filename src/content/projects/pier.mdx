@@ -1,0 +1,37 @@
+---
+title: Pier
+tagline: A Mac app for my external SSD that checks link speed and drive health, ejects on lock, and archives with checksums.
+tier: featured
+order: 9
+status: [In use]
+statusNote: Version 1 and the first step of version 2 (manual archiving) are done. Two-week archive reminders and a monthly health check are next.
+kind: [Software]
+stack: [Swift · SwiftUI, IOKit · NVMe SMART, DiskArbitration, CryptoKit SHA-256]
+period: Nov 2026
+links:
+  - { label: 'Code (private)', href: 'https://github.com/Jasonh1019' }
+tile:
+  size: M
+  visual: drive-health
+  meta: Mac app
+problem: >-
+  My Mac has a small internal disk and a fast external SSD. I kept wondering whether it was connected at full Thunderbolt speed,
+  whether it was healthy, and whether it was safe to delete a file once it was copied over.
+insight: Only delete the original after reading the copy back from the disk itself, not from cache, and checking its hash.
+numbers:
+  - { value: '40 Gb/s', label: 'link speed detected and reported per port' }
+  - { value: '29.4 GB', label: 'archived with every file hash-verified' }
+built:
+  - 'A status page: which port, link speed, the drive’s and port’s maximum speed, connector orientation, and NVMe SMART health.'
+  - 'Auto-eject on lock, lid close or sleep, and remount on return.'
+  - 'Archiving: drop files in, copy them, flush the cache, read back, check the SHA-256, then move the originals and leave links.'
+how:
+  - { title: 'Drop files', sub: 'grouped by kind' }
+  - { title: 'Copy + flush', sub: 'no cache' }
+  - { title: 'Read back', sub: 'SHA-256 match' }
+  - { title: 'Remove original', sub: 'leave a link' }
+decisions:
+  - { title: 'Paranoid by default', body: 'If a file changes during the copy, or a single hash doesn’t match, nothing is deleted.' }
+next:
+  - 'Two-week archive reminders and a monthly drive check-up.'
+---

@@ -1,0 +1,41 @@
+---
+title: Cal Dining 中文
+tagline: Berkeley dining-hall menus with accurate Chinese names and a note on every dish.
+tier: featured
+order: 6
+status: [In use]
+statusNote: Live on GitHub Pages and updated weekly. It takes 3–5 minutes a week now that the glossary is full.
+kind: [Web]
+stack: [Python scraper, Vanilla JS PWA, Service worker · offline, GitHub Pages]
+period: Nov 2026
+links:
+  - { label: 'Code', href: 'https://github.com/Jasonh1019/cal-dining' }
+tile:
+  size: W
+  visual: menu-rows
+  meta: Web app · PWA
+  desc: Berkeley dining menus with accurate Chinese names. On my phone and my friends’ phones.
+proof:
+  - { headline: 'On our phones.', detail: 'Cal Dining 中文 is how my friends and I read the menu on the walk over.', rank: 30 }
+problem: >-
+  Dining-hall menus are English-only and full of dish names that machine translation gets wrong.
+  My friends and I wanted to know what a dish actually is (main ingredient, how it’s cooked, how spicy) before walking over.
+insight: Machine translation is the wrong tool for this. A human-checked glossary that grows each week does the job.
+numbers:
+  - { value: '558', label: 'dishes in the hand-checked glossary' }
+  - { value: '38', label: 'dining stations covered' }
+  - { value: '3–5 min', label: 'of upkeep per week' }
+built:
+  - 'A weekly scraper that writes the menu and a list of dishes it hasn’t seen before.'
+  - 'A glossary in which each dish has a Chinese name and a short note on ingredients, cooking method, spice and oiliness.'
+  - 'A static, installable web app that still opens offline on the walk over.'
+how:
+  - { title: 'scrape.py', sub: 'weekly menus' }
+  - { title: 'missing.json', sub: 'new dishes only' }
+  - { title: 'glossary.json', sub: 'checked by hand' }
+  - { title: 'PWA', sub: 'GitHub Pages · offline' }
+decisions:
+  - { title: 'Static on purpose', body: 'No server, no database and nothing to keep running. It’s two JSON files and a page.' }
+next:
+  - 'Filters for spice level and dietary tags.'
+---

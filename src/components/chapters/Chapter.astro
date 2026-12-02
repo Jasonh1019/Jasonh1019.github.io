@@ -1,0 +1,16 @@
+---
+/** Renders a flagship's chapter by the component name in its content file. */
+import ClaudeBuddyChapter from './ClaudeBuddyChapter.astro';
+import SayWhereChapter from './SayWhereChapter.astro';
+import SaysoChapter from './SaysoChapter.astro';
+import type { Project } from '../../lib/projects';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const registry = { ClaudeBuddyChapter, SaysoChapter, SayWhereChapter } as const;
+const C = registry[project.data.chapter!.component];
+---
+
+<C id={project.id} caseStudyHref={`/projects/${project.id}/`} />

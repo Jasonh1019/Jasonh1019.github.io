@@ -1,0 +1,47 @@
+---
+title: Say Where
+tagline: An iPhone app that tells you where you are in one sentence you can read out loud.
+tier: featured
+order: 3
+status: [Prototype · paused]
+statusNote: Phase 1 works end to end in the simulator and was tested on real drives. It is paused while I work on Sayso, and the App Store listing is next on its checklist.
+kind: [iOS, Software]
+stack: [Swift · SwiftUI, CoreLocation, MapKit geocoding, AVSpeechSynthesizer]
+period: Aug 2026
+links:
+  - { label: 'Code (private)', href: 'https://github.com/Jasonh1019' }
+chapter: { component: SayWhereChapter, theme: light, navLabel: Say Where }
+tile:
+  size: L
+  visual: saywhere-l
+  meta: iPhone app
+  desc: Where you are, in one sentence you can read out loud — phrased differently on foot, on city streets and on the freeway.
+proof:
+  - { headline: '$0 a month.', detail: 'No servers, no accounts. Say Where has zero third-party dependencies and no backend.', rank: 40 }
+problem: >-
+  On a US freeway, “where are you?” is surprisingly hard to answer. iPhones already send coordinates to 911,
+  but people still can’t say the road, the direction or the nearest landmark when someone asks.
+insight: The right sentence depends on how fast you’re moving. A house number is useful on foot and wrong at 70 mph.
+numbers:
+  - { value: '336', label: 'real location readings logged on I-580 and I-80' }
+  - { value: '95.4%', label: 'freeway readings with the right road and direction, Apple data only' }
+  - { value: '98.5%', label: 'after two rules, replayed on the same data' }
+built:
+  - 'A phrasing engine with three ways of speaking: on foot, on city streets and on the freeway, chosen by speed (below 4.5 mph, 4.5–45 mph, 45 mph and up).'
+  - 'Two accuracy rules from the drive logs: drop house numbers above 45 mph, and keep the last freeway name for up to three readings when the geocoder briefly returns a side street.'
+  - 'Speech that spells roads out: “I-580 E” is read as “Interstate 580 East”, and address ranges become “the 2100 block of”.'
+  - 'An offline fallback (Plus Code, last good reading and a staleness warning), plus read-aloud, copy and share.'
+how:
+  - { title: 'CoreLocation', sub: 'position · speed · course' }
+  - { title: 'Mode by speed', sub: 'foot · streets · freeway' }
+  - { title: 'Geocode + filter', sub: 'en_US, landmark allow-list' }
+  - { title: 'One sentence', sub: 'shown, spoken, shared' }
+decisions:
+  - { title: 'Platform limits shaped the product', body: 'iOS can’t detect a 911 call, and App Store rule 5.1.5 bars location APIs from “providing emergency services”. So it’s a glanceable “where am I” tool, and it never claims to call for help.' }
+  - { title: 'Useful on ordinary days, too', body: 'An emergency-only app has to be installed, remembered and faster than Maps, all at the worst moment. So it’s built for everyday use (“tell a friend which side of the store I’m on”).' }
+  - { title: 'Apple first, maps later', body: 'The drive data showed Apple’s geocoder was good enough for roads. Exit numbers appeared in zero of the 336 readings, so an offline OpenStreetMap exit database became a later add-on.' }
+next:
+  - 'A Lock Screen widget and an Action Button shortcut, so it’s one glance away.'
+  - 'Exit numbers from offline OpenStreetMap data.'
+  - 'Name and trademark check, then App Store submission.'
+---

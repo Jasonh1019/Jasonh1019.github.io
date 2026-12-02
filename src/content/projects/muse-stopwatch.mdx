@@ -1,0 +1,45 @@
+---
+title: Muse StopWatch
+tagline: A pocket voice assistant on a tiny round M5Stack StopWatch. Hold a button, ask, and it answers on screen and out loud.
+tier: featured
+order: 15
+status: [In development]
+statusNote: My modified firmware is running on the device. Answers stay on screen and are read aloud with a natural voice; in the on-device test, speech started about 1.6 seconds in. Next is everyday testing.
+kind: [Hardware, Software]
+stack: [C · ESP-IDF 6, LVGL, ESP32-S3, ElevenLabs speech APIs, Meta Muse Gadget SDK]
+period: Oct 2026 – now
+links:
+  - { label: 'Code (private)', href: 'https://github.com/Jasonh1019' }
+tile:
+  size: M
+  visual: muse
+  meta: ESP32-S3 · voice
+problem: >-
+  I wanted to ask an AI assistant something without taking out my phone. The stock firmware for this assistant showed answers
+  as fast-scrolling subtitles that disappeared after a few seconds, and it couldn’t speak.
+insight: Most of the wait wasn’t the AI. The cloud answered in about 3 seconds; the rest came from how the stock firmware uploaded audio and paced its subtitles. Fixing the pipeline mattered more than the model.
+numbers:
+  - { value: '1.6 s', label: 'until speech starts, measured on the device' }
+  - { value: '16 MB', label: 'factory firmware backed up and verified before any change' }
+built:
+  - 'A full factory backup first, then a build environment for the open-source Muse firmware on the device’s ESP32-S3.'
+  - 'Answers that stay on screen as a full page, a pull-down quick-settings panel and vibration feedback.'
+  - 'Speech in and out through ElevenLabs: Sayso-style transcription with a confirm-before-send step, and replies read aloud.'
+  - 'Font and symbol fixes so Chinese text, units and punctuation display and speak correctly.'
+how:
+  - { title: 'Hold to talk', sub: 'on-device mic' }
+  - { title: 'Transcribe', sub: 'confirm before send' }
+  - { title: 'Assistant', sub: 'Muse' }
+  - { title: 'Screen + voice', sub: 'answer page · TTS' }
+decisions:
+  - { title: 'Backup before anything', body: 'The full 16 MB flash was read and verified twice, on two machines, before the first change, so the device can always go back to factory.' }
+  - { title: 'Reuse what already works', body: 'The transcription approach comes straight from Sayso, my dictation app, so the same tuning carries over.' }
+vision:
+  - 'A daily pocket companion: raise to wake, hold to ask, and get a spoken answer in under two seconds.'
+  - 'Over time, the useful pieces of my other projects (reminders, notes, the desk hub’s status) come to the wrist.'
+preview:
+  visual: muse-watch
+  caption: 'The everyday flow it’s heading toward: ask, see the answer on the round screen, and hear it read back.'
+next:
+  - 'Everyday testing, then raise-to-wake using the motion sensor.'
+---

@@ -1,0 +1,36 @@
+---
+import { site } from '../../lib/site';
+import Phone from '../devices/Phone.astro';
+---
+
+<section class="hero" data-hero>
+  <div class="hero__inner wrap" data-hero-inner>
+    <p class="hero__eyebrow" data-load="eyebrow">{site.name} · {site.school} · {site.major}</p>
+    <h1 class="hero__title" data-load="title">Small tools.<br />Real problems.</h1>
+    <p class="hero__sub" data-load="sub">
+      I design and build software and hardware for things I run into every day — and then I keep using them.
+    </p>
+    <div class="hero__ctas" data-load="sub">
+      <a class="btn btn--fill" href="#work">See the work</a>
+      <a class="btn btn--line" href={site.github}>GitHub ›</a>
+    </div>
+
+    <div class="hero__visual" data-load="visual" data-hero-visual aria-hidden="true">
+      <figure class="hero__obj" data-hero-device>
+        <img
+          class="hero__hub"
+          src="/images/hub/hub-hero-tight.webp"
+          width="760"
+          height="664"
+          alt=""
+          fetchpriority="high"
+        />
+        <figcaption>Claude Buddy</figcaption>
+      </figure>
+      <figure class="hero__obj" data-hero-phone>
+        <Phone size="mini" screenSrc="/images/sayso/today.webp" />
+        <figcaption>Sayso</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
